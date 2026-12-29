@@ -251,12 +251,42 @@ function renderDocument({
     return `<a href="${esc(localizedPath(l, pathname))}" class="px-3 py-1.5 border ${cls} font-mono-spec text-xs no-underline">${LANGUAGE_META[l].code}</a>`;
   }).join("");
 
+  const audioCfg = SITE_CONFIG.audio || {};
+  const audioEnabled = Boolean(FEATURES.enableAmbientAudio !== false && audioCfg.enabled !== false);
+  const audioTrack = audioCfg.primaryTrack || "/assets/sound/mafia-song.mp3";
+  const audioVol = Number.isFinite(audioCfg.defaultVolume) ? audioCfg.defaultVolume : 0.25;
+
+  const eqBarsHtml = `<span class="eq-bars" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>`;
+
+  const desktopSoundHtml = audioEnabled
+    ? `<div class="sound-control-wrap">
+          <button type="button" id="sound-toggle-btn" class="sound-eq-btn" data-sound-toggle aria-pressed="false" aria-label="${esc(t.sound_play)}" data-label-play="${esc(t.sound_play)}" data-label-mute="${esc(t.sound_mute)}">
+            ${eqBarsHtml}
+          </button>
+          <input type="range" id="ambient-vol-slider" class="ambient-vol-range" min="0" max="1" step="0.01" value="${audioVol}" aria-label="${esc(t.sound_volume)}" />
+        </div>`
+    : "";
+
+  const mobileSoundHtml = audioEnabled
+    ? `<button type="button" class="sound-eq-btn" data-sound-toggle aria-pressed="false" aria-label="${esc(t.sound_play)}" data-label-play="${esc(t.sound_play)}" data-label-mute="${esc(t.sound_mute)}">
+          ${eqBarsHtml}
+        </button>`
+    : "";
+
+  const audioElementHtml = audioEnabled
+    ? `\n  <audio id="archex-ambient-audio" loop preload="none"><source src="${esc(audioTrack)}" type="audio/mpeg" /></audio>`
+    : "";
+
   const threeScripts = include3D
     ? `
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer fetchpriority="low"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" defer fetchpriority="low"></script>
   <script src="/assets/js/hero-3d.js" defer></script>`
     : "";
+
+  const gsapScripts = `
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer fetchpriority="low"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer fetchpriority="low"></script>`;
 
   const preloadLcp = includeLcpPreload
     ? `<link rel="preload" as="image" type="image/avif" href="${esc(SITE_CONFIG.blueprintPlate.afterAvif)}" fetchpriority="high">`
@@ -328,6 +358,9 @@ ${schemaJson}
 </head>
 <body>
   <a href="#main-content" class="skip-link">${esc(t.skip_link)}</a>
+  <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+  <div id="session-veil" class="session-veil" aria-hidden="true"></div>
+  <div id="arch-cursor-ring" class="arch-cursor-ring" aria-hidden="true"></div>
   <div class="arch-grid-backdrop" aria-hidden="true"></div>
 
   <header id="site-header" class="site-header">
@@ -348,7 +381,8 @@ ${schemaJson}
           .join("\n        ")}
       </nav>
 
-      <div class="hidden lg:flex items-center gap-4 shrink-0">
+      <div class="hidden lg:flex items-center gap-3.5 shrink-0">
+        ${desktopSoundHtml}
         <div class="lang-switcher">
           <button type="button" class="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Select language">
             ${ICONS.globe}
@@ -362,9 +396,12 @@ ${schemaJson}
         <a href="${esc(localizedPath(lang, "contact"))}" class="arch-btn arch-btn-ghost py-2.5 px-5 text-[11px]">${esc(t.nav_contact)}</a>
       </div>
 
-      <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-[#C8A96E]/35 bg-transparent text-[#F3F1EC] cursor-pointer" aria-label="Open navigation menu" aria-controls="mobile-drawer" aria-expanded="false">
-        ${ICONS.menu}
-      </button>
+      <div class="flex lg:hidden items-center gap-2 shrink-0">
+        ${mobileSoundHtml}
+        <button id="mobile-menu-btn" type="button" class="inline-flex items-center justify-center w-10 h-10 border border-[#C8A96E]/35 bg-transparent text-[#F3F1EC] cursor-pointer" aria-label="Open navigation menu" aria-controls="mobile-drawer" aria-expanded="false">
+          ${ICONS.menu}
+        </button>
+      </div>
     </div>
   </header>
 
@@ -437,7 +474,7 @@ ${schemaJson}
   ${renderServiceModal(lang)}
 
   <script id="archex-projects-data" type="application/json">${projectsPayload}</script>
-  <script id="archex-services-data" type="application/json">${servicesPayload}</script>${threeScripts}
+  <script id="archex-services-data" type="application/json">${servicesPayload}</script>${audioElementHtml}${gsapScripts}${threeScripts}
   <script src="/assets/js/main.js" defer></script>
 </body>
 </html>`;
@@ -452,7 +489,7 @@ function renderBlueprintSection(lang) {
   return `
   <section id="blueprint-plate" class="arch-section plate-obsidian border-b border-[#C8A96E]/16">
     <div class="arch-container">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10" data-reveal>
         <div class="lg:col-span-7">
           <span class="arch-eyebrow mb-4">${esc(copy.eyebrow)}</span>
           <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl text-[#F3F1EC] m-0 leading-tight">${esc(copy.title)}</h2>
@@ -504,7 +541,7 @@ function renderMonographLimestoneBand(lang) {
   return `
   <section class="arch-section plate-limestone">
     <div class="arch-container">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-14" data-reveal>
         <div class="lg:col-span-5">
           <span class="arch-eyebrow mb-4">${esc(t.mono_eyebrow)}</span>
           <h2 class="font-heading text-3xl sm:text-4xl lg:text-5xl text-[#111113] m-0 leading-tight">${esc(t.mono_title)}</h2>
@@ -559,9 +596,9 @@ function renderServicesGrid(lang) {
         </div>`;
 
       if (svc.route) {
-        return `<a href="${esc(localizedPath(lang, svc.route))}" class="discipline-card">${inner}</a>`;
+        return `<a href="${esc(localizedPath(lang, svc.route))}" class="discipline-card" data-reveal>${inner}</a>`;
       }
-      return `<button type="button" data-service-modal="${svc.id}" class="discipline-card">${inner}</button>`;
+      return `<button type="button" data-service-modal="${svc.id}" class="discipline-card" data-reveal>${inner}</button>`;
     })
     .join("\n        ");
 
@@ -591,7 +628,7 @@ function renderPortfolioGrid(lang) {
     const isLight = p.surface === "limestone";
     const span = colSpans[idx % colSpans.length];
     return `
-      <button type="button" data-project-index="${idx}" class="exhibition-card ${isLight ? "is-limestone" : ""} ${span}">
+      <button type="button" data-project-index="${idx}" class="exhibition-card ${isLight ? "is-limestone" : ""} ${span}" data-reveal>
         <div class="exhibition-media">
           <picture>
             <source srcset="${esc(p.avif)}" type="image/avif" />
@@ -639,7 +676,7 @@ function renderMethodologySection(lang) {
       const info = m[lang];
       const reverse = idx % 2 === 1;
       return `
-      <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-10 border-t border-white/10">
+      <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-10 border-t border-white/10" data-reveal>
         <div class="lg:col-span-5 ${reverse ? "lg:order-2" : ""}">
           <div class="border border-[#C8A96E]/25 overflow-hidden bg-[#060606]">
             <picture>

@@ -3,7 +3,14 @@
     "chefIntelligenceEnabled": false,
     "chefIntelligenceStealthMode": true,
     "enable3DHero": true,
-    "enableIntroCurtain": false
+    "enableIntroCurtain": false,
+    "enableAmbientAudio": true
+  },
+  "audio": {
+    "enabled": true,
+    "primaryTrack": "/assets/sound/mafia-song.mp3",
+    "fallbackTrack": "/assets/sound/bg-music.mp3",
+    "defaultVolume": 0.25
   },
   "brand": {
     "name": "Antonio Bishik™",
@@ -708,7 +715,11 @@
       "form_success": "Briefing received. Our desk will respond directly.",
       "form_error": "Transmission failed. Please contact archex@antoniobishik.com directly.",
       "faq_title": "Advisory Notes",
-      "wa_label": "Message ARCHEX on WhatsApp"
+      "wa_label": "Message ARCHEX on WhatsApp",
+      "sound_play": "Play ambient sound",
+      "sound_mute": "Mute ambient sound",
+      "sound_volume": "Ambient sound volume",
+      "sound_label": "Sound"
     },
     "ar": {
       "nav_home": "المونوغراف",
@@ -797,7 +808,11 @@
       "form_success": "تم استلام الإيجاز بنجاح. سيتواصل معك مكتبنا مباشرة.",
       "form_error": "تعذر الإرسال. يرجى التواصل عبر archex@antoniobishik.com.",
       "faq_title": "ملاحظات استشارية",
-      "wa_label": "راسل ARCHEX عبر واتساب"
+      "wa_label": "راسل ARCHEX عبر واتساب",
+      "sound_play": "تشغيل الصوت المحيطي",
+      "sound_mute": "كتم الصوت المحيطي",
+      "sound_volume": "مستوى الصوت المحيطي",
+      "sound_label": "الصوت"
     },
     "tr": {
       "nav_home": "Monografi",
@@ -886,7 +901,11 @@
       "form_success": "Brifinginiz alındı. Ekibimiz doğrudan dönüş yapacaktır.",
       "form_error": "Gönderim başarısız. Lütfen archex@antoniobishik.com adresine yazın.",
       "faq_title": "Danışmanlık Notları",
-      "wa_label": "WhatsApp üzerinden ARCHEX ile iletişime geç"
+      "wa_label": "WhatsApp üzerinden ARCHEX ile iletişime geç",
+      "sound_play": "Ambiyans sesini aç",
+      "sound_mute": "Ambiyans sesini kapat",
+      "sound_volume": "Ambiyans ses seviyesi",
+      "sound_label": "Ses"
     },
     "es": {
       "nav_home": "Monografía",
@@ -975,7 +994,11 @@
       "form_success": "Briefing recibido. Nuestro despacho responderá directamente.",
       "form_error": "Error de transmisión. Escriba directamente a archex@antoniobishik.com.",
       "faq_title": "Notas de Asesoría",
-      "wa_label": "Escribir a ARCHEX por WhatsApp"
+      "wa_label": "Escribir a ARCHEX por WhatsApp",
+      "sound_play": "Activar sonido ambiental",
+      "sound_mute": "Silenciar sonido ambiental",
+      "sound_volume": "Volumen ambiental",
+      "sound_label": "Sonido"
     }
   }
 }

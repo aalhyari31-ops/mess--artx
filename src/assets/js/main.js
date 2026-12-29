@@ -1,31 +1,150 @@
 /* ============================================================================
-   ARCHEX MONOGRAPH — INTERACTION RUNTIME
-   - Zero history.pushState / replaceState / popstate traps
-   - Zero blocking splash screens or language auto-redirects
-   - Blueprint-to-Reality GPU-composited comparison plate (touch + RTL aware)
-   - Zero-lag Architectural Lightbox Modal with keyboard & swipe navigation
-   - Service Dossier Modal & Contact Web3Forms AJAX
+   ARCHEX FUSION RUNTIME — LIVING SOUL + ARCHITECTURAL PRECISION
+   - Ambient luxury MP3 controller with animated equalizer + bulletproof
+     auto-stop (visibilitychange, pagehide, blur, beforeunload, popstate)
+   - Zero history.pushState / replaceState / splash-screen traps
+   - Once-per-session non-blocking brass reveal via sessionStorage
+   - GSAP + ScrollTrigger choreography (never stuck invisible; instant LCP)
+   - Scroll progress hairline, kinetic card sheen, magnetic buttons, cursor ring
+   - Blueprint-to-Reality slider, Architectural Lightbox, Service modal, AJAX form
    ============================================================================ */
 
 (function () {
   "use strict";
 
   const isRTL = document.documentElement.dir === "rtl";
+  const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     1. HEADER SCROLL STATE
+     1. ONCE-PER-SESSION NON-BLOCKING BRASS VEIL SWEEP
      ------------------------------------------------------------------------ */
-  const header = document.getElementById("site-header");
-  if (header) {
-    const updateHeader = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 36);
-    };
-    window.addEventListener("scroll", updateHeader, { passive: true });
-    updateHeader();
+  const sessionVeil = document.getElementById("session-veil");
+  if (sessionVeil) {
+    try {
+      const seen = sessionStorage.getItem("archex_session_revealed") === "1";
+      if (!seen && !prefersReducedMotion) {
+        sessionStorage.setItem("archex_session_revealed", "1");
+        sessionVeil.classList.add("is-sweeping");
+        setTimeout(() => sessionVeil.remove(), 650);
+      } else {
+        sessionVeil.remove();
+      }
+    } catch (_err) {
+      sessionVeil.remove();
+    }
   }
 
   /* ------------------------------------------------------------------------
-     2. LANGUAGE DROPDOWN (PURE ANCHOR LINKS, NO REDIRECT LOOPS)
+     2. AMBIENT LUXURY MP3 AUDIO & BULLETPROOF AUTO-STOP
+     ------------------------------------------------------------------------ */
+  const audio = document.getElementById("archex-ambient-audio");
+  const soundBtns = [...document.querySelectorAll("[data-sound-toggle]")];
+  const volSlider = document.getElementById("ambient-vol-slider");
+  let lastPauseReason = "init";
+
+  function syncAudioUI(playing) {
+    soundBtns.forEach(btn => {
+      btn.classList.toggle("is-playing", playing);
+      btn.setAttribute("aria-pressed", String(playing));
+      const playLabel = btn.getAttribute("data-label-play") || "Play ambient sound";
+      const muteLabel = btn.getAttribute("data-label-mute") || "Mute ambient sound";
+      btn.setAttribute("aria-label", playing ? muteLabel : playLabel);
+    });
+    window.__ARCHEX_AUDIO_STATE__ = {
+      playing: Boolean(playing),
+      paused: audio ? audio.paused : true,
+      volume: audio ? Number(audio.volume.toFixed(2)) : 0,
+      lastPauseReason
+    };
+  }
+
+  function forcePauseAudio(reason) {
+    if (!audio) return;
+    lastPauseReason = reason || "paused";
+    try {
+      audio.pause();
+    } catch (_err) {
+      // ignore
+    }
+    syncAudioUI(false);
+  }
+
+  if (audio) {
+    const initialVol = volSlider ? Number(volSlider.value) : 0.25;
+    audio.volume = Number.isFinite(initialVol) ? Math.max(0, Math.min(1, initialVol)) : 0.25;
+    syncAudioUI(false);
+
+    audio.addEventListener("play", () => syncAudioUI(true));
+    audio.addEventListener("pause", () => syncAudioUI(false));
+    audio.addEventListener("ended", () => syncAudioUI(false));
+
+    soundBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (audio.paused) {
+          lastPauseReason = "playing";
+          // Optimistically show equalizer while browser resolves playback promise
+          const p = audio.play();
+          syncAudioUI(true);
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              // Keep state truthful if playback blocked
+              syncAudioUI(!audio.paused);
+            });
+          }
+        } else {
+          forcePauseAudio("user-toggle");
+        }
+      });
+    });
+
+    if (volSlider) {
+      volSlider.addEventListener("input", e => {
+        const val = Number(e.target.value);
+        if (Number.isFinite(val)) {
+          audio.volume = Math.max(0, Math.min(1, val));
+          syncAudioUI(!audio.paused);
+        }
+      });
+    }
+
+    // Bulletproof auto-stop on tab switch, phone lock, minimize, or mobile Back
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) forcePauseAudio("visibilitychange");
+    });
+    window.addEventListener("pagehide", () => forcePauseAudio("pagehide"));
+    window.addEventListener("blur", () => forcePauseAudio("blur"));
+    window.addEventListener("beforeunload", () => forcePauseAudio("beforeunload"));
+    window.addEventListener("popstate", () => forcePauseAudio("popstate"));
+  }
+
+  /* ------------------------------------------------------------------------
+     3. HEADER SCROLL STATE & SCROLL PROGRESS HAIRLINE
+     ------------------------------------------------------------------------ */
+  const header = document.getElementById("site-header");
+  const progressBar = document.getElementById("scroll-progress-bar");
+  let scrollQueued = false;
+
+  const updateScrollChrome = () => {
+    scrollQueued = false;
+    const y = window.scrollY || 0;
+    if (header) header.classList.toggle("is-scrolled", y > 36);
+    if (progressBar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.max(0, Math.min(1, y / maxScroll));
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+  };
+
+  window.addEventListener("scroll", () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(updateScrollChrome);
+  }, { passive: true });
+  updateScrollChrome();
+
+  /* ------------------------------------------------------------------------
+     4. LANGUAGE DROPDOWN (PURE ANCHOR LINKS, ZERO REDIRECT LOOPS)
      ------------------------------------------------------------------------ */
   document.querySelectorAll(".lang-switcher").forEach(switcher => {
     const trigger = switcher.querySelector(".lang-trigger");
@@ -53,7 +172,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     3. MOBILE DRAWER (NO HISTORY MUTATION, CLEAN ESC/BACK BEHAVIOR)
+     5. MOBILE DRAWER (NO HISTORY MUTATION, CLEAN ESC/BACK)
      ------------------------------------------------------------------------ */
   const mobileBtn = document.getElementById("mobile-menu-btn");
   const mobileDrawer = document.getElementById("mobile-drawer");
@@ -80,11 +199,116 @@
       }
     });
 
-    window.addEventListener("pageshow", () => setDrawer(false));
+    window.addEventListener("pageshow", () => {
+      setDrawer(false);
+      forcePauseAudio("pageshow-reset");
+    });
   }
 
   /* ------------------------------------------------------------------------
-     4. BLUEPRINT-TO-REALITY COMPARISON SLIDER (GPU clip-path, RTL + TOUCH)
+     6. KINETIC MICRO-INTERACTIONS (CARD SHEEN, MAGNETIC CTA, CURSOR RING)
+     ------------------------------------------------------------------------ */
+  if (!isCoarsePointer && !prefersReducedMotion) {
+    document.querySelectorAll(".discipline-card, .exhibition-card").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+        card.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+      }, { passive: true });
+    });
+
+    document.querySelectorAll(".arch-btn-primary").forEach(btn => {
+      btn.addEventListener("pointermove", e => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.1;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.14;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      }, { passive: true });
+
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transform = "";
+      }, { passive: true });
+    });
+
+    const ring = document.getElementById("arch-cursor-ring");
+    if (ring) {
+      let tx = -100, ty = -100, cx = -100, cy = -100, ringActive = false;
+      const moveRing = () => {
+        cx += (tx - cx) * 0.18;
+        cy += (ty - cy) * 0.18;
+        ring.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+        if (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) {
+          requestAnimationFrame(moveRing);
+        } else {
+          ringActive = false;
+        }
+      };
+
+      window.addEventListener("pointermove", e => {
+        tx = e.clientX;
+        ty = e.clientY;
+        ring.classList.add("is-visible");
+        if (!ringActive) {
+          ringActive = true;
+          requestAnimationFrame(moveRing);
+        }
+      }, { passive: true });
+
+      document.querySelectorAll("a, button, label, .discipline-card, .exhibition-card, input, select, textarea").forEach(el => {
+        el.addEventListener("pointerenter", () => ring.classList.add("is-hover"), { passive: true });
+        el.addEventListener("pointerleave", () => ring.classList.remove("is-hover"), { passive: true });
+      });
+
+      document.addEventListener("pointerleave", () => ring.classList.remove("is-visible"), { passive: true });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     7. FLUID GSAP + SCROLLTRIGGER CHOREOGRAPHY (NEVER STUCK FAINT)
+     ------------------------------------------------------------------------ */
+  const initGsap = () => {
+    if (prefersReducedMotion || typeof gsap === "undefined") return;
+    // Keep hero H1 visible for instant LCP — animate gentle vertical settle only
+    gsap.from(".hero-copy-wrap > *", {
+      y: 16,
+      duration: 0.78,
+      stagger: 0.08,
+      ease: "power3.out",
+      clearProps: "transform"
+    });
+
+    if (typeof ScrollTrigger !== "undefined") {
+      gsap.registerPlugin(ScrollTrigger);
+      document.querySelectorAll("[data-reveal]").forEach((el, idx) => {
+        gsap.fromTo(
+          el,
+          { y: 24, opacity: 0.2 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.72,
+            delay: Math.min((idx % 4) * 0.04, 0.16),
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 92%",
+              once: true
+            }
+          }
+        );
+      });
+    }
+  };
+
+  if (document.readyState === "complete") {
+    initGsap();
+  } else {
+    window.addEventListener("load", initGsap, { once: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     8. BLUEPRINT-TO-REALITY COMPARISON SLIDER (GPU clip-path, RTL + TOUCH)
      ------------------------------------------------------------------------ */
   document.querySelectorAll("[data-blueprint-slider]").forEach(stage => {
     const handle = stage.querySelector("[data-blueprint-handle]");
@@ -97,12 +321,8 @@
     const applyPct = pct => {
       currentPct = Math.max(2, Math.min(98, pct));
       stage.style.setProperty("--split", `${currentPct.toFixed(2)}%`);
-      if (handle) {
-        handle.setAttribute("aria-valuenow", String(Math.round(currentPct)));
-      }
-      if (readout) {
-        readout.textContent = `${Math.round(currentPct)}%`;
-      }
+      if (handle) handle.setAttribute("aria-valuenow", String(Math.round(currentPct)));
+      if (readout) readout.textContent = `${Math.round(currentPct)}%`;
     };
 
     const schedulePct = pct => {
@@ -181,7 +401,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. ARCHITECTURAL LIGHTBOX MODAL (PROJECTS DOSSIER)
+     9. ARCHITECTURAL LIGHTBOX MODAL (PROJECTS DOSSIER)
      ------------------------------------------------------------------------ */
   const lightbox = document.getElementById("arch-lightbox");
   const projectsDataEl = document.getElementById("archex-projects-data");
@@ -254,9 +474,7 @@
       lightbox.classList.remove("is-open");
       lightbox.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
-      if (lastTrigger && typeof lastTrigger.focus === "function") {
-        lastTrigger.focus();
-      }
+      if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
     };
 
     document.querySelectorAll("[data-project-index]").forEach(btn => {
@@ -301,7 +519,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. SERVICE DOSSIER MODAL (DISCIPLINES 04 — 08)
+     10. SERVICE DOSSIER MODAL (DISCIPLINES 04 — 08)
      ------------------------------------------------------------------------ */
   const serviceModal = document.getElementById("service-modal");
   const servicesDataEl = document.getElementById("archex-services-data");
@@ -370,7 +588,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. CONTACT FORM AJAX (WEB3FORMS)
+     11. CONTACT FORM AJAX (WEB3FORMS)
      ------------------------------------------------------------------------ */
   const form = document.getElementById("superAjaxForm");
   if (form) {

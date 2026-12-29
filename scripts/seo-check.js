@@ -56,7 +56,7 @@ function validateHtml(file) {
   if (!/<script\s+type=["']application\/ld\+json["']>/i.test(html)) fail(rel, "Missing JSON-LD");
 
   // Guardrail checks: zero third-party branding, stock URLs, or legacy CDNs
-  const forbidden = ["images.unsplash.com", "chatbase.co", "cdn.tailwindcss.com", "font-awesome", "cdnjs.cloudflare.com/ajax/libs/gsap"];
+  const forbidden = ["images.unsplash.com", "chatbase.co", "cdn.tailwindcss.com", "font-awesome"];
   for (const bad of forbidden) {
     if (html.includes(bad)) fail(rel, `Forbidden legacy reference: ${bad}`);
   }

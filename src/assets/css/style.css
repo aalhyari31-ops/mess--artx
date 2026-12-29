@@ -1048,6 +1048,261 @@ html[dir="rtl"] .discipline-card:hover .discipline-arrow {
   }
 }
 
+/* ============================================================================
+   FUSION LAYER: SCROLL PROGRESS, EQUALIZER, CURSOR RING, SHEEN & GLASS DOCK
+   ============================================================================ */
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(200, 169, 110, 0.35), #C8A96E, #DFC48E);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 95;
+  pointer-events: none;
+  will-change: transform;
+}
+
+html[dir="rtl"] .scroll-progress-bar {
+  transform-origin: right center;
+}
+
+/* Non-blocking once-per-session brass hairline veil sweep */
+.session-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(120deg, rgba(6, 6, 6, 0.42) 0%, rgba(200, 169, 110, 0.08) 50%, rgba(6, 6, 6, 0) 100%);
+}
+
+.session-veil.is-sweeping {
+  animation: archexVeilSweep 0.58s var(--ease-arch) forwards;
+}
+
+@keyframes archexVeilSweep {
+  0% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(18%); }
+}
+
+/* Animated Champagne-Gold Sound Equalizer */
+.sound-control-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sound-eq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 36px;
+  padding-inline: 0.65rem;
+  border: 1px solid var(--gold-hairline-strong);
+  background: rgba(14, 14, 17, 0.8);
+  color: var(--gold);
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.sound-eq-btn:hover,
+.sound-eq-btn:focus-visible {
+  border-color: var(--gold-bright);
+  background: rgba(200, 169, 110, 0.12);
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.eq-bar {
+  display: block;
+  width: 2px;
+  height: 14px;
+  background: var(--gold);
+  transform-origin: bottom center;
+  transform: scaleY(0.24);
+  opacity: 0.6;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  will-change: transform;
+}
+
+.sound-eq-btn.is-playing .eq-bar {
+  opacity: 1;
+  animation: eqPulse 1.15s ease-in-out infinite;
+}
+
+.sound-eq-btn.is-playing .eq-bar:nth-child(2) {
+  animation-delay: -0.3s;
+  animation-duration: 0.92s;
+}
+
+.sound-eq-btn.is-playing .eq-bar:nth-child(3) {
+  animation-delay: -0.6s;
+  animation-duration: 1.28s;
+}
+
+.sound-eq-btn.is-playing .eq-bar:nth-child(4) {
+  animation-delay: -0.18s;
+  animation-duration: 1.04s;
+}
+
+@keyframes eqPulse {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+
+.ambient-vol-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 58px;
+  height: 2px;
+  background: rgba(200, 169, 110, 0.28);
+  outline: none;
+  cursor: pointer;
+}
+
+.ambient-vol-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: pointer;
+}
+
+.ambient-vol-range::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border: none;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: pointer;
+}
+
+/* Elevated Glass-Obsidian Leica/CAD Dock */
+.cad-hud {
+  background: rgba(10, 10, 12, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(200, 169, 110, 0.22);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.cad-hud.is-lit {
+  border-color: rgba(200, 169, 110, 0.44);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 38px rgba(200, 169, 110, 0.08), inset 0 1px 0 rgba(223, 196, 142, 0.34);
+}
+
+.cad-hud.is-wireframe {
+  border-color: rgba(200, 169, 110, 0.65);
+}
+
+/* Kinetic Pointer-Tracked Champagne-Gold Sheen on Cards */
+.discipline-card,
+.exhibition-card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.discipline-card::before,
+.exhibition-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--mx) var(--my), rgba(200, 169, 110, 0.14), transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+  z-index: 1;
+}
+
+.discipline-card:hover::before,
+.exhibition-card:hover::before {
+  opacity: 1;
+}
+
+.discipline-card:hover,
+.exhibition-card:hover {
+  transform: translateY(-4px);
+}
+
+.discipline-card > *,
+.exhibition-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.exhibition-card.is-limestone::before {
+  background: radial-gradient(320px circle at var(--mx) var(--my), rgba(200, 169, 110, 0.18), transparent 68%);
+}
+
+/* Blueprint Handle Subtle Breathing Pulse */
+@keyframes handleRingPulse {
+  0%, 100% { box-shadow: 0 12px 36px rgba(0, 0, 0, 0.72), 0 0 0 0 rgba(200, 169, 110, 0.38); }
+  50% { box-shadow: 0 12px 36px rgba(0, 0, 0, 0.72), 0 0 0 10px rgba(200, 169, 110, 0); }
+}
+
+.blueprint-handle {
+  animation: handleRingPulse 2.8s ease-in-out infinite;
+}
+
+/* Architectural Hairline Cursor Ring (Fine Pointers Only) */
+.arch-cursor-ring {
+  position: fixed;
+  top: -15px;
+  left: -15px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 169, 110, 0.55);
+  pointer-events: none;
+  z-index: 94;
+  opacity: 0;
+  transition: opacity 0.25s ease, width 0.24s var(--ease-arch), height 0.24s var(--ease-arch), top 0.24s var(--ease-arch), left 0.24s var(--ease-arch), border-color 0.2s ease, background-color 0.2s ease;
+  will-change: transform;
+}
+
+.arch-cursor-ring.is-visible {
+  opacity: 1;
+}
+
+.arch-cursor-ring.is-hover {
+  top: -24px;
+  left: -24px;
+  width: 48px;
+  height: 48px;
+  border-color: var(--gold);
+  background: rgba(200, 169, 110, 0.08);
+}
+
+@media (pointer: coarse) {
+  .arch-cursor-ring {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session-veil,
+  .sound-eq-btn.is-playing .eq-bar,
+  .blueprint-handle {
+    animation: none !important;
+  }
+  .arch-cursor-ring {
+    display: none !important;
+  }
+}
+
 @media (max-width: 767px) {
   .hud-divider {
     display: none;

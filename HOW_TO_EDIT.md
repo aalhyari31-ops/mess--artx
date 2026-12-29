@@ -26,6 +26,7 @@ Open `data/site-config.json` and edit the `features` block at the top:
 ## 2. Change Hero Copy, Contact Info, Phone, Email, or Translations
 Open `data/site-config.json`:
 - `brand` → brand mark, email, phone, WhatsApp link, Instagram link, Web3Forms key, coordinates (`39°55'N · 32°51'E`), scale, and elevation datum.
+- `audio` → toggle ambient luxury MP3 audio (`"enabled": true/false`), swap `"primaryTrack"` (`/assets/sound/mafia-song.mp3`), or adjust `"defaultVolume"` (`0.25`).
 - `i18n.en` / `i18n.ar` / `i18n.tr` / `i18n.es` → every headline, button, nav item, form label, footer line, and SEO title/description.
 - `services` → the 8 disciplines (`01`–`08`).
 - `methodology` → the 4 methodology phases (`01 / 04`–`04 / 04`).
