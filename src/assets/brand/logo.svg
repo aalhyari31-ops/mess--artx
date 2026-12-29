@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" width="280" height="56" role="img" aria-label="Antonio Bishik ARCHEX">
+  <rect width="280" height="56" fill="#060606"/>
+  <rect x="4" y="8" width="40" height="40" fill="none" stroke="#C8A96E" stroke-width="1" stroke-opacity="0.6"/>
+  <path d="M14 39L24 17L34 39" fill="none" stroke="#C8A96E" stroke-width="1.6" stroke-linecap="square"/>
+  <line x1="17.5" y1="32" x2="30.5" y2="32" stroke="#C8A96E" stroke-width="1"/>
+  <text x="58" y="23" fill="#C8A96E" font-family="Georgia, serif" font-size="9" letter-spacing="3.5">ANTONIO BISHIK™</text>
+  <text x="58" y="42" fill="#F3F1EC" font-family="Georgia, serif" font-size="22" font-weight="600" letter-spacing="4">ARCHEX</text>
+</svg>

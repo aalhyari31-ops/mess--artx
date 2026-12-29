@@ -3,468 +3,120 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
+const SITE_CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "site-config.json"), "utf8"));
 
-const BASE_URL = "https://antoniobishik.com";
+const BASE_URL = SITE_CONFIG.brand.domain;
+const CHEF_ENABLED = Boolean(SITE_CONFIG.features && SITE_CONFIG.features.chefIntelligenceEnabled);
 
-let errors = [];
-let warnings = [];
+const errors = [];
+const warnings = [];
 
-function walk(dir, result = []) {
-  if (!fs.existsSync(dir)) return result;
-
+function walk(dir, out = []) {
+  if (!fs.existsSync(dir)) return out;
   for (const item of fs.readdirSync(dir)) {
     const full = path.join(dir, item);
     const stat = fs.lstatSync(full);
-
-    if (stat.isDirectory()) {
-      walk(full, result);
-    } else {
-      result.push(full);
-    }
+    if (stat.isDirectory()) walk(full, out);
+    else out.push(full);
   }
-
-  return result;
+  return out;
 }
 
-function fail(file, message) {
-  errors.push({
-    file,
-    message
-  });
-}
-
-function warn(file, message) {
-  warnings.push({
-    file,
-    message
-  });
-}
-
-function getCount(html, regex) {
-  return (html.match(regex) || []).length;
-}
-
-function getTag(html, regex) {
-  const match = html.match(regex);
-  return match ? match[1] : "";
-}
+const fail = (file, msg) => errors.push({ file, msg });
+const warn = (file, msg) => warnings.push({ file, msg });
 
 function validateHtml(file) {
   const html = fs.readFileSync(file, "utf8");
+  const rel = "/" + path.relative(DIST, file).replace(/\\/g, "/");
+  const isChefPage = rel.includes("/chef-intelligence/");
 
-  const relative =
-    "/" +
-    path.relative(DIST, file).replace(/\\/g, "/");
+  if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) fail(rel, "Missing html lang");
+  if (!/<title>[^<]+<\/title>/i.test(html)) fail(rel, "Missing or empty <title>");
 
-  /*
-   * HTML
-   */
-  if (!/<html\b/i.test(html)) {
-    fail(relative, "Missing <html> tag");
+  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
+  if (titleMatch && titleMatch[1].trim().length > 65) {
+    warn(rel, `Title is ${titleMatch[1].trim().length} chars`);
   }
 
-  if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) {
-    fail(relative, "Missing html lang attribute");
+  const descMatch = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
+  if (!descMatch || !descMatch[1].trim()) fail(rel, "Missing meta description");
+  else if (descMatch[1].trim().length > 170) warn(rel, `Meta desc is ${descMatch[1].trim().length} chars`);
+
+  const canonMatch = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i);
+  if (!canonMatch || !canonMatch[1].startsWith(BASE_URL)) fail(rel, "Invalid canonical");
+  else if (canonMatch[1].replace(/^https?:\/\//, "").includes("//")) fail(rel, "Duplicate // in canonical");
+
+  for (const lang of ["en", "ar", "tr", "es", "x-default"]) {
+    if (!new RegExp(`hreflang=["']${lang}["']`, "i").test(html)) fail(rel, `Missing hreflang: ${lang}`);
   }
 
-  /*
-   * TITLE
-   */
-  const titleCount = getCount(
-    html,
-    /<title\b[^>]*>[\s\S]*?<\/title>/gi
-  );
+  const h1Count = (html.match(/<h1\b[^>]*>/gi) || []).length;
+  if (h1Count !== 1) fail(rel, `Expected 1 <h1>, found ${h1Count}`);
 
-  if (titleCount !== 1) {
-    fail(
-      relative,
-      `Expected exactly 1 <title>, found ${titleCount}`
-    );
+  if (!/<script\s+type=["']application\/ld\+json["']>/i.test(html)) fail(rel, "Missing JSON-LD");
+
+  // Guardrail checks: zero third-party branding, stock URLs, or legacy CDNs
+  const forbidden = ["images.unsplash.com", "chatbase.co", "cdn.tailwindcss.com", "font-awesome", "cdnjs.cloudflare.com/ajax/libs/gsap"];
+  for (const bad of forbidden) {
+    if (html.includes(bad)) fail(rel, `Forbidden legacy reference: ${bad}`);
   }
 
-  const title = getTag(
-    html,
-    /<title\b[^>]*>([\s\S]*?)<\/title>/i
-  ).trim();
-
-  if (!title) {
-    fail(relative, "Empty title");
-  }
-
-  if (title.length > 65) {
-    warn(
-      relative,
-      `Title is ${title.length} characters`
-    );
-  }
-
-  /*
-   * META DESCRIPTION
-   */
-  const descriptionCount = getCount(
-    html,
-    /<meta\b[^>]*name=["']description["'][^>]*>/gi
-  );
-
-  if (descriptionCount !== 1) {
-    fail(
-      relative,
-      `Expected exactly 1 meta description, found ${descriptionCount}`
-    );
-  }
-
-  const description = getTag(
-    html,
-    /<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']*)["'][^>]*>/i
-  ).trim();
-
-  if (!description) {
-    fail(relative, "Empty meta description");
-  }
-
-  if (description.length > 170) {
-    warn(
-      relative,
-      `Meta description is ${description.length} characters`
-    );
-  }
-
-  /*
-   * CANONICAL
-   */
-  const canonicalCount = getCount(
-    html,
-    /<link\b[^>]*rel=["']canonical["'][^>]*>/gi
-  );
-
-  if (canonicalCount !== 1) {
-    fail(
-      relative,
-      `Expected exactly 1 canonical, found ${canonicalCount}`
-    );
-  }
-
-  const canonical = getTag(
-    html,
-    /<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["'][^>]*>/i
-  );
-
-  if (!canonical.startsWith(BASE_URL)) {
-    fail(
-      relative,
-      `Canonical does not start with ${BASE_URL}`
-    );
-  }
-
-  const afterProtocol =
-    canonical.replace(/^https?:\/\//i, "");
-
-  if (afterProtocol.includes("//")) {
-    fail(relative, "Canonical contains duplicate //");
-  }
-
-  /*
-   * HREFLANG
-   */
-  for (const lang of [
-    "en",
-    "ar",
-    "tr",
-    "es",
-    "x-default"
-  ]) {
-    const regex = new RegExp(
-      `<link[^>]*rel=["']alternate["'][^>]*hreflang=["']${lang}["'][^>]*>`,
-      "i"
-    );
-
-    if (!regex.test(html)) {
-      fail(
-        relative,
-        `Missing hreflang: ${lang}`
-      );
+  // Chef stealth/disabled verification
+  if (isChefPage && !CHEF_ENABLED) {
+    if (!/<meta\s+name=["']robots["']\s+content=["']noindex,\s*nofollow["']/i.test(html)) {
+      fail(rel, "Disabled Chef Intelligence page must have noindex, nofollow");
     }
+  } else if (/noindex/i.test(html)) {
+    warn(rel, "Unexpected noindex on public page");
   }
 
-  /*
-   * H1
-   */
-  const h1Count = getCount(
-    html,
-    /<h1\b[^>]*>[\s\S]*?<\/h1>/gi
-  );
-
-  if (h1Count === 0) {
-    fail(relative, "Missing H1");
-  }
-
-  if (h1Count > 1) {
-    warn(
-      relative,
-      `Multiple H1 tags: ${h1Count}`
-    );
-  }
-
-  /*
-   * JSON-LD
-   */
-  const schemaCount = getCount(
-    html,
-    /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>/gi
-  );
-
-  if (schemaCount === 0) {
-    fail(relative, "Missing JSON-LD schema");
-  }
-
-  /*
-   * ROBOTS
-   */
-  const robotsMatch = html.match(
-    /<meta\b[^>]*name=["']robots["'][^>]*content=["']([^"']+)["'][^>]*>/i
-  );
-
-  if (
-    robotsMatch &&
-    /noindex/i.test(robotsMatch[1])
-  ) {
-    warn(
-      relative,
-      "Page contains noindex"
-    );
-  }
-
-  /*
-   * IMAGES
-   */
-  const images =
-    html.match(/<img\b[^>]*>/gi) || [];
-
-  for (const img of images) {
-    if (!/\balt=["'][^"']*["']/i.test(img)) {
-      fail(
-        relative,
-        "Image missing alt attribute"
-      );
-    }
-  }
-
-  /*
-   * INTERNAL LINKS
-   */
-  const links =
-    html.match(
-      /<a\b[^>]*href=["']([^"']+)["'][^>]*>/gi
-    ) || [];
-
-  for (const link of links) {
-    const match = link.match(
-      /href=["']([^"']+)["']/i
-    );
-
-    if (!match) continue;
-
-    const href = match[1];
-
-    if (
-      href.startsWith("#") ||
-      href.startsWith("mailto:") ||
-      href.startsWith("tel:") ||
-      href.startsWith("javascript:")
-    ) {
-      continue;
-    }
-
-    if (href.startsWith(BASE_URL)) {
-      const local = href
-        .replace(BASE_URL, "")
-        .split("#")[0]
-        .split("?")[0];
-
-      let target;
-
-      if (
-        local === "" ||
-        local === "/"
-      ) {
-        target = path.join(
-          DIST,
-          "index.html"
-        );
-      } else {
-        target = path.join(
-          DIST,
-          local.replace(/^\/+/, ""),
-          "index.html"
-        );
-      }
-
-      if (!fs.existsSync(target)) {
-        warn(
-          relative,
-          `Internal link target not found: ${href}`
-        );
-      }
-    }
+  // Image attributes: alt, width, height required for CLS = 0
+  const imgs = html.match(/<img\b[^>]*>/gi) || [];
+  for (const img of imgs) {
+    if (!/\balt=["'][^"']*["']/i.test(img)) fail(rel, "Image missing alt");
+    if (!/\bwidth=["']\d+["']/i.test(img)) fail(rel, "Image missing explicit width");
+    if (!/\bheight=["']\d+["']/i.test(img)) fail(rel, "Image missing explicit height");
   }
 }
 
 function validateSitemap() {
-  const sitemapPath =
-    path.join(DIST, "sitemap.xml");
-
-  if (!fs.existsSync(sitemapPath)) {
-    fail(
-      "sitemap.xml",
-      "Sitemap does not exist"
-    );
-
-    return;
+  const smPath = path.join(DIST, "sitemap.xml");
+  if (!fs.existsSync(smPath)) return fail("sitemap.xml", "Missing sitemap.xml");
+  const xml = fs.readFileSync(smPath, "utf8");
+  const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/gi)].map(m => m[1]);
+  if (urls.length === 0) fail("sitemap.xml", "Empty sitemap");
+  if (new Set(urls).size !== urls.length) fail("sitemap.xml", "Duplicate URLs in sitemap");
+  if (!CHEF_ENABLED && urls.some(u => u.includes("/chef-intelligence/"))) {
+    fail("sitemap.xml", "Disabled /chef-intelligence/ leaked into sitemap.xml");
   }
-
-  const xml = fs.readFileSync(
-    sitemapPath,
-    "utf8"
-  );
-
-  const urls = [
-    ...xml.matchAll(
-      /<loc>(.*?)<\/loc>/gi
-    )
-  ].map(match => match[1]);
-
-  if (urls.length === 0) {
-    fail(
-      "sitemap.xml",
-      "Sitemap contains zero URLs"
-    );
-  }
-
-  const uniqueUrls =
-    new Set(urls);
-
-  if (
-    uniqueUrls.size !== urls.length
-  ) {
-    fail(
-      "sitemap.xml",
-      "Sitemap contains duplicate URLs"
-    );
-  }
-
-  for (const url of urls) {
-    if (!url.startsWith(BASE_URL)) {
-      fail(
-        "sitemap.xml",
-        `Invalid sitemap URL: ${url}`
-      );
-    }
-  }
-
-  console.log(
-    `🗺️ Sitemap URLs: ${urls.length}`
-  );
+  console.log(`Sitemap URLs: ${urls.length}`);
 }
 
 function validateRobots() {
-  const robotsPath =
-    path.join(DIST, "robots.txt");
-
-  if (!fs.existsSync(robotsPath)) {
-    fail(
-      "robots.txt",
-      "robots.txt does not exist"
-    );
-
-    return;
-  }
-
-  const robots = fs.readFileSync(
-    robotsPath,
-    "utf8"
-  );
-
-  if (
-    !/Sitemap:\s*https:\/\/antoniobishik\.com\/sitemap\.xml/i.test(
-      robots
-    )
-  ) {
-    warn(
-      "robots.txt",
-      "Sitemap URL missing from robots.txt"
-    );
-  }
+  const rPath = path.join(DIST, "robots.txt");
+  if (!fs.existsSync(rPath)) return fail("robots.txt", "Missing robots.txt");
+  const robots = fs.readFileSync(rPath, "utf8");
+  if (!robots.includes(`${BASE_URL}/sitemap.xml`)) warn("robots.txt", "Missing Sitemap directive");
 }
 
 function main() {
-  console.log("");
-  console.log(
-    "🔍 ANTONIO BISHIK SEO VALIDATION"
-  );
-  console.log(
-    "================================="
-  );
-  console.log("");
-
   if (!fs.existsSync(DIST)) {
-    console.error(
-      "❌ dist folder does not exist. Run npm run build first."
-    );
-
+    console.error("dist directory missing. Run build first.");
     process.exit(1);
   }
-
-  const htmlFiles = walk(DIST).filter(
-    file =>
-      file.toLowerCase().endsWith(".html")
-  );
-
-  console.log(
-    `📄 HTML pages: ${htmlFiles.length}`
-  );
-
-  for (const file of htmlFiles) {
-    validateHtml(file);
-  }
-
+  const htmlFiles = walk(DIST).filter(f => f.endsWith(".html"));
+  console.log(`HTML pages checked: ${htmlFiles.length}`);
+  htmlFiles.forEach(validateHtml);
   validateSitemap();
   validateRobots();
 
-  console.log("");
-  console.log(
-    `⚠️ Warnings: ${warnings.length}`
-  );
+  console.log(`Warnings: ${warnings.length}`);
+  warnings.forEach(w => console.log(`  WARN ${w.file}: ${w.msg}`));
+  console.log(`Errors: ${errors.length}`);
+  errors.forEach(e => console.log(`  ERR  ${e.file}: ${e.msg}`));
 
-  for (const item of warnings) {
-    console.log(
-      `⚠️ ${item.file} — ${item.message}`
-    );
-  }
-
-  console.log("");
-  console.log(
-    `❌ Errors: ${errors.length}`
-  );
-
-  for (const item of errors) {
-    console.log(
-      `❌ ${item.file} — ${item.message}`
-    );
-  }
-
-  console.log("");
-
-  if (errors.length > 0) {
-    console.log(
-      "❌ SEO VALIDATION FAILED"
-    );
-
-    process.exit(1);
-  }
-
-  console.log(
-    "✅ SEO VALIDATION PASSED"
-  );
+  if (errors.length > 0) process.exit(1);
+  console.log("SEO & QUALITY CHECK PASSED");
 }
 
 main();

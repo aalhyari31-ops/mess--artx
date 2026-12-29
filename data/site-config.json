@@ -1,0 +1,981 @@
+{
+  "features": {
+    "chefIntelligenceEnabled": false,
+    "chefIntelligenceStealthMode": true,
+    "enable3DHero": true,
+    "enableIntroCurtain": false
+  },
+  "brand": {
+    "name": "Antonio Bishik™",
+    "mark": "ARCHEX",
+    "fullName": "Antonio Bishik™ ARCHEX",
+    "domain": "https://antoniobishik.com",
+    "email": "archex@antoniobishik.com",
+    "phone": "+90-531-586-5489",
+    "phoneDisplay": "+90 531 586 5489",
+    "whatsapp": "https://wa.me/905315865489",
+    "instagram": "https://instagram.com/antoniobishik",
+    "web3formsKey": "4a72c858-869e-4179-9aee-f11969fa4f67",
+    "coordinates": "39°55'N · 32°51'E",
+    "scale": "SCALE 1:100",
+    "elevation": "ELEV. +04.20",
+    "edition": "MONOGRAPH 04 · 2026",
+    "logo": "/assets/brand/logo.svg",
+    "ogImage": "/assets/brand/og-cover.jpg"
+  },
+  "blueprintPlate": {
+    "beforeImage": "/assets/projects/villa-blueprint.webp",
+    "beforeAvif": "/assets/projects/villa-blueprint.avif",
+    "afterImage": "/assets/projects/villa-twilight.webp",
+    "afterAvif": "/assets/projects/villa-twilight.avif",
+    "width": 1600,
+    "height": 1000,
+    "coordinates": "39°55'N · 32°51'E",
+    "en": {
+      "eyebrow": "Dossier Plate 01 — Comparison Instrument",
+      "title": "From Orthographic Wireframe to Built Permanence",
+      "desc": "Drag the brass datum line across the elevation to examine the exact alignment between technical CAD geometry and the illuminated twilight residence.",
+      "beforeLabel": "CAD Wireframe · 1:100",
+      "afterLabel": "Built Study · 2700K",
+      "hint": "Drag or use arrow keys"
+    },
+    "ar": {
+      "eyebrow": "اللوحة المرجعية 01 — أداة المقارنة",
+      "title": "من المخطط الهيكلي إلى الديمومة المعمارية",
+      "desc": "اسحب المحور النحاسي عبر الواجهة لمقارنة التطابق الهندسي الدقيق بين الرسم التقني CAD والمبنى المضاء عند الغسق.",
+      "beforeLabel": "مخطط CAD · 1:100",
+      "afterLabel": "التنفيذ الفعلي · 2700K",
+      "hint": "اسحب أو استخدم مفاتيح الأسهم"
+    },
+    "tr": {
+      "eyebrow": "Pafta 01 — Karşılaştırma Aracı",
+      "title": "Teknik Çizimden Kalıcı Mimariye",
+      "desc": "CAD geometrisi ile alacakaranlıkta aydınlatılmış yapı arasındaki birebir hizalamayı incelemek için pirinç eksen çizgisini sürükleyin.",
+      "beforeLabel": "CAD Çizim · 1:100",
+      "afterLabel": "Uygulama · 2700K",
+      "hint": "Sürükleyin veya ok tuşlarını kullanın"
+    },
+    "es": {
+      "eyebrow": "Lámina 01 — Instrumento Comparativo",
+      "title": "Del Alzado Técnico a la Permanencia Construida",
+      "desc": "Deslice el eje de latón sobre la fachada para examinar la correspondencia exacta entre la geometría CAD y la residencia iluminada al crepúsculo.",
+      "beforeLabel": "Wireframe CAD · 1:100",
+      "afterLabel": "Estudio Final · 2700K",
+      "hint": "Deslice o use las flechas"
+    }
+  },
+  "monographPlates": {
+    "axonometric": {
+      "image": "/assets/projects/axonometric-complex.webp",
+      "avif": "/assets/projects/axonometric-complex.avif",
+      "width": 1600,
+      "height": 1000
+    },
+    "masterplan": {
+      "image": "/assets/projects/biophilic-masterplan.webp",
+      "avif": "/assets/projects/biophilic-masterplan.avif",
+      "width": 1600,
+      "height": 1000
+    }
+  },
+  "services": [
+    {
+      "id": 1,
+      "index": "01",
+      "route": "/architecture/",
+      "image": "/assets/projects/villa-twilight.webp",
+      "avif": "/assets/projects/villa-twilight.avif",
+      "width": 1600,
+      "height": 1000,
+      "en": {
+        "title": "Architectural Design",
+        "summary": "Primary architectural commissions uniting structural clarity, tectonic honesty, and quiet spatial permanence.",
+        "dossier": "We conceive residences, cultural sanctuaries, and civic developments from feasibility study through execution drawings. Every proportion is governed by light, stone, climate, and human stillness.",
+        "deliverables": "Concept Monograph · Spatial Zoning · Structural Grid · Execution Elevations"
+      },
+      "ar": {
+        "title": "التصميم المعماري",
+        "summary": "تكليفات معمارية متكاملة تجمع بين الوضوح الإنشائي وصدق المواد والديمومة المكانية الهادئة.",
+        "dossier": "نصمم المساكن والمعارض والمشاريع المدنية من دراسة الجدوى حتى الرسومات التنفيذية، حيث تحكم النسب والإضاءة والحجر والمناخ كل قرار فراغي.",
+        "deliverables": "دراسة المفهوم · التوزيع المكاني · الشبكة الإنشائية · الواجهات التنفيذية"
+      },
+      "tr": {
+        "title": "Mimari Tasarım",
+        "summary": "Taşıyıcı berraklığı, malzeme dürüstlüğünü ve dingin mekânsal kalıcılığı birleştiren ana mimari projeler.",
+        "dossier": "Konutları, galerileri ve karma yapıları fizibiliteden uygulama paftalarına kadar kurguluyoruz. Her oran ışık, taş, iklim ve sükûnet ekseninde tanımlanır.",
+        "deliverables": "Konsept Monografi · Mekânsal Kurgu · Taşıyıcı Izgara · Uygulama Cepheleri"
+      },
+      "es": {
+        "title": "Diseño Arquitectónico",
+        "summary": "Encargos arquitectónicos integrales que unen claridad estructural, honestidad material y permanencia espacial.",
+        "dossier": "Concebimos residencias, galerías y complejos cívicos desde la viabilidad hasta los planos de ejecución, gobernados por la luz, la piedra y la proporción.",
+        "deliverables": "Monografía Conceptual · Zonificación · Retícula Estructural · Alzados Ejecutivos"
+      }
+    },
+    {
+      "id": 2,
+      "index": "02",
+      "route": "/rendering/",
+      "image": "/assets/projects/obsidian-gallery.webp",
+      "avif": "/assets/projects/obsidian-gallery.avif",
+      "width": 1600,
+      "height": 1000,
+      "en": {
+        "title": "3D Visualization",
+        "summary": "Exhibition-grade architectural imagery, twilight lighting studies, and calm photorealistic monographs.",
+        "dossier": "Before a single stone is cut, we verify material reflectance, grazing luminance, and spatial atmosphere with museum-level optical discipline.",
+        "deliverables": "8K Exterior Plates · Interior Atmosphere Studies · Orthographic Comparisons"
+      },
+      "ar": {
+        "title": "التصوير ثلاثي الأبعاد",
+        "summary": "صور معمارية بمستوى المعارض ودراسات إضاءة الغسق وملفات عرض واقعية هادئة.",
+        "dossier": "قبل قطع أي حجر، نتحقق من انعكاس المواد وتدرجات الإضاءة والجو المكاني بدقة بصرية متحفية.",
+        "deliverables": "لوحات خارجية 8K · دراسات إضاءة داخلية · مقارنات هندسية"
+      },
+      "tr": {
+        "title": "3D Görselleştirme",
+        "summary": "Sergi düzeyinde mimari görseller, alacakaranlık ışık etütleri ve dingin fotogerçekçi monografiler.",
+        "dossier": "Tek bir taş kesilmeden önce malzeme yansıması, yüzey ışığı ve mekânsal atmosfer müze düzeyinde optik hassasiyetle doğrulanır.",
+        "deliverables": "8K Dış Mekân Paftaları · İç Atmosfer Etütleri · Ortografik Karşılaştırmalar"
+      },
+      "es": {
+        "title": "Visualización 3D",
+        "summary": "Imágenes arquitectónicas de exposición, estudios lumínicos crepusculares y monografías fotorrealistas.",
+        "dossier": "Antes de cortar una sola piedra, verificamos reflectancias, luz rasante y atmósfera espacial con rigor óptico de museo.",
+        "deliverables": "Láminas Exteriores 8K · Estudios Interiores · Comparativas Ortográficas"
+      }
+    },
+    {
+      "id": 3,
+      "index": "03",
+      "route": "/web-development/",
+      "image": "/assets/services/digital-ecosystem.webp",
+      "avif": "/assets/services/digital-ecosystem.avif",
+      "width": 1600,
+      "height": 1000,
+      "en": {
+        "title": "Web Engineering",
+        "summary": "Bespoke, sub-second digital flagships engineered with architectural restraint and multilingual SEO precision.",
+        "dossier": "We treat code as structural engineering. Every platform ships with clean static architecture, WCAG accessibility, full RTL integrity, and disciplined 60fps interaction.",
+        "deliverables": "Custom Design System · Static Pipeline · Multilingual SEO · Performance Audit"
+      },
+      "ar": {
+        "title": "هندسة الويب",
+        "summary": "منصات رقمية مخصصة فائقة السرعة مبنية بانضباط معماري ودقة تقنية لمحركات البحث متعددة اللغات.",
+        "dossier": "نتعامل مع البرمجة كهندسة إنشائية. كل منصة تُبنى ببنية ثابتة نظيفة ودعم كامل للعربية RTL وأداء مستقر 60fps.",
+        "deliverables": "نظام تصميم مخصص · خط بناء ثابت · SEO متعدد اللغات · تدقيق أداء"
+      },
+      "tr": {
+        "title": "Web Mühendisliği",
+        "summary": "Mimari yalınlık ve çok dilli SEO hassasiyetiyle mühendislik düzeyinde kurgulanmış yüksek hızlı dijital platformlar.",
+        "dossier": "Kodu taşıyıcı mühendislik disipliniyle ele alıyoruz. Her platform temiz statik mimari, RTL desteği ve 60fps akıcılıkla teslim edilir.",
+        "deliverables": "Özel Tasarım Sistemi · Statik Derleme · Çok Dilli SEO · Performans Denetimi"
+      },
+      "es": {
+        "title": "Ingeniería Web",
+        "summary": "Plataformas digitales a medida de carga instantánea con contención arquitectónica y SEO multilingüe.",
+        "dossier": "Tratamos el código como ingeniería estructural: arquitectura estática limpia, accesibilidad WCAG, integridad RTL y fluidez constante a 60fps.",
+        "deliverables": "Sistema de Diseño · Pipeline Estático · SEO Multilingüe · Auditoría de Rendimiento"
+      }
+    },
+    {
+      "id": 4,
+      "index": "04",
+      "route": null,
+      "image": "/assets/services/smart-iot-scene.webp",
+      "avif": "/assets/services/smart-iot-scene.avif",
+      "width": 1600,
+      "height": 1000,
+      "en": {
+        "title": "Smart Spatial Systems",
+        "summary": "Invisible KNX/DALI lighting choreography, acoustic zoning, and tactile brass wall interfaces.",
+        "dossier": "Technology should recede behind architecture. We engineer flush-mounted controls, circadian illumination scenes, shading, climate, and security protocols directly into the stone and millwork.",
+        "deliverables": "KNX/DALI Architecture · Lighting Scene Matrix · Flush Keypad Spec · Commissioning"
+      },
+      "ar": {
+        "title": "الأنظمة المكانية الذكية",
+        "summary": "تناغم إضاءة KNX/DALI المخفي والتقسيم الصوتي ولوحات التحكم النحاسية المدمجة في الحجر.",
+        "dossier": "التقنية يجب أن تتوارى خلف العمارة. نصمم أنظمة الإضاءة الإيقاعية والمناخ والخصوصية لتندمج بالكامل داخل الحجر والأخشاب.",
+        "deliverables": "بنية KNX/DALI · مصفوفة مشاهد الإضاءة · مواصفات اللوحات الغاطسة · التشغيل"
+      },
+      "tr": {
+        "title": "Akıllı Mekân Sistemleri",
+        "summary": "Görünmez KNX/DALI aydınlatma koreografisi, akustik bölgeleme ve gömme pirinç kontrol arayüzleri.",
+        "dossier": "Teknoloji mimarinin gerisinde kalmalıdır. Sirkadiyen ışık senaryoları, iklim ve güvenlik protokollerini doğrudan taş ve ahşap detaylara entegre ediyoruz.",
+        "deliverables": "KNX/DALI Mimarisi · Işık Senaryo Matrisi · Gömme Panel Şartnamesi · Devreye Alma"
+      },
+      "es": {
+        "title": "Sistemas Espaciales Inteligentes",
+        "summary": "Coreografía lumínica KNX/DALI invisible, zonificación acústica e interfaces táctiles en latón.",
+        "dossier": "La tecnología debe retirarse tras la arquitectura. Integramos iluminación circadiana, clima y seguridad directamente en la piedra y carpintería.",
+        "deliverables": "Arquitectura KNX/DALI · Matriz Lumínica · Placas Enrasadas · Puesta en Marcha"
+      }
+    },
+    {
+      "id": 5,
+      "index": "05",
+      "route": null,
+      "image": "/assets/projects/obsidian-gallery.webp",
+      "avif": "/assets/projects/obsidian-gallery.avif",
+      "width": 1600,
+      "height": 1000,
+      "en": {
+        "title": "Commercial & Gallery Planning",
+        "summary": "Executive floors, private galleries, and flagship retail interiors calibrated for acoustic authority.",
+        "dossier": "Strategic circulation, sightline symmetry, and material durability engineered for flagship headquarters, hospitality environments, and broadcast studios.",
+        "deliverables": "Circulation Studies · Acoustic Zoning · Furniture & Stone Schedule"
+      },
+      "ar": {
+        "title": "التخطيط التجاري والمعارض",
+        "summary": "الطوابق التنفيذية والمعارض الخاصة ومتاجر العلامات الكبرى المصممة بالهدوء الصوتي والفخامة المادية.",
+        "dossier": "حركة فراغية مدروسة وتناظر بصري ومتانة مواد مخصصة للمقرات الرئيسية وصالات الضيافة واستوديوهات البث.",
+        "deliverables": "دراسات الحركة · التخطيط الصوتي · جداول الأثاث والحجر"
+      },
+      "tr": {
+        "title": "Ticari ve Galeri Planlama",
+        "summary": "Akustik otorite için kurgulanmış yönetici katları, özel galeriler ve amiral mağaza iç mekânları.",
+        "dossier": "Kurumsal merkezler, ağırlama alanları ve yayın stüdyoları için stratejik sirkülasyon, bakış eksenleri ve kalıcı malzeme seçimi.",
+        "deliverables": "Sirkülasyon Etütleri · Akustik Plan · Mobilya ve Taş Listesi"
+      },
+      "es": {
+        "title": "Planificación Comercial y Galerías",
+        "summary": "Plantas ejecutivas, galerías privadas y espacios insignia calibrados para serenidad acústica.",
+        "dossier": "Circulación estratégica, simetría visual y durabilidad material para sedes corporativas, hospitalidad y estudios de transmisión.",
+        "deliverables": "Estudios de Circulación · Zonificación Acústica · Catálogo de Piedra"
+      }
+    },
+    {
+      "id": 6,
+      "index": "06",
+      "route": null,
+      "image": "/assets/projects/axonometric-complex.webp",
+      "avif": "/assets/projects/axonometric-complex.avif",
+      "width": 1600,
+      "height": 1000,
+      "en": {
+        "title": "Project Stewardship",
+        "summary": "End-to-end technical direction aligning architects, structural engineers, contractors, and digital teams.",
+        "dossier": "Single-point oversight preserving design intent, tolerances, procurement schedules, and commissioning standards across international jurisdictions.",
+        "deliverables": "Milestone Governance · Tolerance Audits · Contractor Coordination"
+      },
+      "ar": {
+        "title": "إدارة وإشراف المشاريع",
+        "summary": "توجيه تقني شامل ينسق بين المعماريين والمهندسين الإنشائيين والمقاولين والفرق الرقمية.",
+        "dossier": "إشراف مركزي يحافظ على دقة التصميم والتفاوتات الهندسية وجداول التوريد ومعايير التسليم عبر الأسواق الدولية.",
+        "deliverables": "حوكمة المراحل · تدقيق التفاوتات · تنسيق المقاولين"
+      },
+      "tr": {
+        "title": "Proje Yönetimi ve Koordinasyon",
+        "summary": "Mimarları, statik mühendislerini, yüklenicileri ve dijital ekipleri hizalayan uçtan uca teknik liderlik.",
+        "dossier": "Uluslararası projelerde tasarım bütünlüğünü, uygulama toleranslarını ve teslim takvimini tek merkezden güvence altına alıyoruz.",
+        "deliverables": "Kilometre Taşı Yönetimi · Tolerans Denetimi · Yüklenici Koordinasyonu"
+      },
+      "es": {
+        "title": "Dirección y Custodia de Proyectos",
+        "summary": "Dirección técnica integral que alinea arquitectos, ingenieros, contratistas y equipos digitales.",
+        "dossier": "Supervisión única que preserva la intención de diseño, tolerancias constructivas y estándares de entrega en mercados internacionales.",
+        "deliverables": "Control de Hitos · Auditoría de Tolerancias · Coordinación Técnica"
+      }
+    },
+    {
+      "id": 7,
+      "index": "07",
+      "route": null,
+      "image": "/assets/projects/biophilic-masterplan.webp",
+      "avif": "/assets/projects/biophilic-masterplan.avif",
+      "width": 1600,
+      "height": 1000,
+      "en": {
+        "title": "Advisory & B2B Architecture",
+        "summary": "Spatial and digital infrastructure advisory for emerging luxury brands, funds, and family offices.",
+        "dossier": "Translating operational mandates into cohesive flagship environments and proprietary digital ecosystems built for long-term equity.",
+        "deliverables": "Feasibility Dossier · Brand Spatial Standards · Digital Roadmap"
+      },
+      "ar": {
+        "title": "الاستشارات وتأسيس الأعمال B2B",
+        "summary": "استشارات للبنية المكانية والرقمية للعلامات الفاخرة والصناديق والمكاتب العائلية.",
+        "dossier": "تحويل المتطلبات التشغيلية إلى بيئات رائدة متكاملة ومنظومات رقمية مملوكة مصممة للقيمة طويلة الأمد.",
+        "deliverables": "ملف الجدوى · معايير العلامة المكانية · خارطة الطريق الرقمية"
+      },
+      "tr": {
+        "title": "Stratejik Danışmanlık & B2B",
+        "summary": "Lüks markalar, yatırım fonları ve aile ofisleri için mekânsal ve dijital altyapı danışmanlığı.",
+        "dossier": "Operasyonel hedefleri uzun ömürlü değer üreten bütünleşik mekânlara ve özgün dijital ekosistemlere dönüştürüyoruz.",
+        "deliverables": "Fizibilite Dosyası · Mekânsal Marka Standartları · Dijital Yol Haritası"
+      },
+      "es": {
+        "title": "Asesoría y Arquitectura B2B",
+        "summary": "Asesoría de infraestructura espacial y digital para marcas de lujo, fondos y oficinas familiares.",
+        "dossier": "Traducimos mandatos operativos en espacios insignia y ecosistemas digitales propios diseñados para perdurar.",
+        "deliverables": "Dossier de Viabilidad · Estándares Espaciales · Hoja de Ruta Digital"
+      }
+    },
+    {
+      "id": 8,
+      "index": "08",
+      "route": null,
+      "image": "/assets/services/smart-iot-scene.webp",
+      "avif": "/assets/services/smart-iot-scene.avif",
+      "width": 1600,
+      "height": 1000,
+      "en": {
+        "title": "Electrical & Lighting Design",
+        "summary": "Precision load schematics, concealed architectural grazing, and zero-glare museum illumination.",
+        "dossier": "Every circuit, junction, dimmer channel, and kelvin temperature is mathematically positioned so contractors build with zero guesswork.",
+        "deliverables": "Spatial Wiring Drawings · Lux Calculations · Fixture & Driver Schedule"
+      },
+      "ar": {
+        "title": "الهندسة الكهربائية والإضاءة",
+        "summary": "مخططات أحمال دقيقة وإنارة جدارية مخفية وإضاءة متحفية خالية من الوهج.",
+        "dossier": "كل دائرة ونقطة توصيل وقناة تعتيم ودرجة حرارة لونية محددة رياضياً لضمان تنفيذ دقيق دون تخمين.",
+        "deliverables": "مخططات التمديدات · حسابات الإضاءة Lux · جدول الوحدات والمحولات"
+      },
+      "tr": {
+        "title": "Elektrik ve Aydınlatma Tasarımı",
+        "summary": "Hassas yük şemaları, gizli lineer yüzey yıkama ve parlamasız müze aydınlatması.",
+        "dossier": "Her devre, buat, dimmer kanalı ve kelvin değeri matematiksel olarak konumlandırılır; sahada belirsizliğe yer kalmaz.",
+        "deliverables": "Mekânsal Tesisat Paftaları · Lux Hesapları · Armatür ve Sürücü Listesi"
+      },
+      "es": {
+        "title": "Ingeniería Eléctrica e Iluminación",
+        "summary": "Esquemas de carga precisos, luz rasante oculta e iluminación museográfica sin deslumbramiento.",
+        "dossier": "Cada circuito, punto de conexión, canal dimmer y temperatura kelvin se posiciona matemáticamente sin margen de error en obra.",
+        "deliverables": "Planos Eléctricos · Cálculos Lux · Especificación de Luminarias"
+      }
+    }
+  ],
+  "methodology": [
+    {
+      "index": "01 / 04",
+      "spec": "BRIEF · SITE · PROGRAM",
+      "image": "/assets/projects/biophilic-masterplan.webp",
+      "avif": "/assets/projects/biophilic-masterplan.avif",
+      "width": 1600,
+      "height": 1000,
+      "en": {
+        "title": "Briefing & Datum Analysis",
+        "desc": "We establish site orientation, structural constraints, acoustic goals, and digital objectives before drawing a single line."
+      },
+      "ar": {
+        "title": "التحليل الأولي وتحديد المحاور",
+        "desc": "ندرس توجيه الموقع والقيود الإنشائية والأهداف الصوتية والرقمية قبل رسم أول خط."
+      },
+      "tr": {
+        "title": "Brifing ve Eksen Analizi",
+        "desc": "Tek bir çizgi çekmeden önce arazi yönelimini, taşıyıcı sınırları, akustik hedefleri ve dijital gereksinimleri belirleriz."
+      },
+      "es": {
+        "title": "Análisis de Encargo y Datum",
+        "desc": "Definimos orientación solar, condicionantes estructurales, acústica y objetivos digitales antes de trazar la primera línea."
+      }
+    },
+    {
+      "index": "02 / 04",
+      "spec": "CAD · MASSING · ARCHITECTURE",
+      "image": "/assets/projects/axonometric-complex.webp",
+      "avif": "/assets/projects/axonometric-complex.avif",
+      "width": 1600,
+      "height": 1000,
+      "en": {
+        "title": "Tectonic Concept & Wireframing",
+        "desc": "Architectural massing, exploded structural diagrams, and modular information architecture converge into one coherent grammar."
+      },
+      "ar": {
+        "title": "المفهوم التكتوني والهيكلة",
+        "desc": "تلتقي الكتلة المعمارية والرسوم الإنشائية المفككة وهندسة المعلومات الرقمية في لغة تصميمية واحدة متماسكة."
+      },
+      "tr": {
+        "title": "Tektonik Konsept ve Kurgu",
+        "desc": "Mimari kütle, patlatılmış taşıyıcı şemalar ve dijital bilgi mimarisi tek ve tutarlı bir dilde birleşir."
+      },
+      "es": {
+        "title": "Concepto Tectónico y Estructura",
+        "desc": "Volumetría arquitectónica, diagramas estructurales explotados y arquitectura digital convergen en una misma gramática."
+      }
+    },
+    {
+      "index": "03 / 04",
+      "spec": "2700K · OPTICS · CODE",
+      "image": "/assets/projects/villa-twilight.webp",
+      "avif": "/assets/projects/villa-twilight.avif",
+      "width": 1600,
+      "height": 1000,
+      "en": {
+        "title": "Lighting Study & Engineering",
+        "desc": "Photorealistic optical verification and zero-bloat front-end engineering proceed in parallel under strict tolerance reviews."
+      },
+      "ar": {
+        "title": "دراسة الإضاءة والهندسة الدقيقة",
+        "desc": "يتقدم التحقق البصري الواقعي بالتوازي مع هندسة البرمجيات فائقة السرعة ضمن مراجعات جودة صارمة."
+      },
+      "tr": {
+        "title": "Işık Etüdü ve Mühendislik",
+        "desc": "Fotogerçekçi optik doğrulama ve yalın ön yüz mühendisliği sıkı tolerans kontrolleriyle paralel ilerler."
+      },
+      "es": {
+        "title": "Estudio Lumínico e Ingeniería",
+        "desc": "La verificación óptica fotorrealista y la ingeniería web sin sobrecarga avanzan en paralelo bajo estricto control."
+      }
+    },
+    {
+      "index": "04 / 04",
+      "spec": "EXECUTION · HANDOVER",
+      "image": "/assets/projects/obsidian-gallery.webp",
+      "avif": "/assets/projects/obsidian-gallery.avif",
+      "width": 1600,
+      "height": 1000,
+      "en": {
+        "title": "Execution & Commissioning",
+        "desc": "Precision documentation, global contractor coordination, lighting calibration, and disciplined production deployment."
+      },
+      "ar": {
+        "title": "التنفيذ والتسليم النهائي",
+        "desc": "توثيق تنفيذي دقيق وتنسيق مع المقاولين عالمياً ومعايرة الإضاءة وإطلاق رقمي منضبط."
+      },
+      "tr": {
+        "title": "Uygulama ve Teslim",
+        "desc": "Hassas uygulama dokümantasyonu, küresel yüklenici koordinasyonu, ışık kalibrasyonu ve kusursuz yayın."
+      },
+      "es": {
+        "title": "Ejecución y Entrega",
+        "desc": "Documentación ejecutiva precisa, coordinación internacional de obra, calibración lumínica y despliegue riguroso."
+      }
+    }
+  ],
+  "chefIntelligence": {
+    "image": "/assets/chef/hospitality-teaser.webp",
+    "avif": "/assets/chef/hospitality-teaser.avif",
+    "width": 1600,
+    "height": 1000,
+    "stealth": {
+      "en": {
+        "pageTitle": "Private Hospitality Systems | ARCHEX",
+        "pageDesc": "An invitation-only hospitality architecture and systems division by Antonio Bishik™ ARCHEX.",
+        "eyebrow": "ARCHEX · Private Division",
+        "status": "By Invitation Only",
+        "title": "Private Hospitality Systems",
+        "subtitle": "Quiet architectural intelligence for distinguished tables and private hospitality environments.",
+        "body": "Currently reserved for private briefing with selected principals, estate stewards, and hospitality groups. Detailed documentation is released strictly under direct consultation.",
+        "cta": "Request Private Briefing",
+        "returnHome": "Return to Monograph",
+        "plateLabel": "RESERVE STUDY · 00 / CONFIDENTIAL",
+        "meta": [
+          { "label": "Classification", "value": "Private Dossier" },
+          { "label": "Availability", "value": "By Direct Invitation" },
+          { "label": "Office", "value": "Global Remote Desk" }
+        ]
+      },
+      "ar": {
+        "pageTitle": "أنظمة الضيافة الخاصة | ARCHEX",
+        "pageDesc": "قسم خاص لأنظمة وهندسة الضيافة الفاخرة من Antonio Bishik™ ARCHEX متاح بالدعوة فقط.",
+        "eyebrow": "ARCHEX · قسم خاص",
+        "status": "بالدعوة فقط",
+        "title": "أنظمة الضيافة الخاصة",
+        "subtitle": "ذكاء معماري هادئ مصمم لبيئات الضيافة الرفيعة والطاولات المنتقاة.",
+        "body": "هذا القسم مخصص حالياً لجلسات الإيجاز الخاصة مع الملاك والمجموعات الفندقية المختارة. تُتاح التفاصيل الكاملة حصراً عبر الاستشارة المباشرة.",
+        "cta": "طلب جلسة إيجاز خاصة",
+        "returnHome": "العودة إلى المونوغراف",
+        "plateLabel": "دراسة محفوظة · 00 / سري",
+        "meta": [
+          { "label": "التصنيف", "value": "ملف خاص" },
+          { "label": "الإتاحة", "value": "بدعوة مباشرة فقط" },
+          { "label": "المكتب", "value": "المكتب العالمي عن بُعد" }
+        ]
+      },
+      "tr": {
+        "pageTitle": "Özel Ağırlama Sistemleri | ARCHEX",
+        "pageDesc": "Antonio Bishik™ ARCHEX bünyesinde yalnızca davetle erişilen özel ağırlama mimarisi ve sistemleri bölümü.",
+        "eyebrow": "ARCHEX · Özel Bölüm",
+        "status": "Yalnızca Davetle",
+        "title": "Özel Ağırlama Sistemleri",
+        "subtitle": "Seçkin sofralar ve özel ağırlama mekânları için dingin mimari zekâ.",
+        "body": "Şu anda yalnızca seçilmiş işverenler ve ağırlama gruplarıyla yapılan özel görüşmelere ayrılmıştır. Ayrıntılı dokümantasyon doğrudan danışmanlık kapsamında paylaşılır.",
+        "cta": "Özel Görüşme Talep Et",
+        "returnHome": "Monografiye Dön",
+        "plateLabel": "REZERNE ETÜT · 00 / GİZLİ",
+        "meta": [
+          { "label": "Sınıflandırma", "value": "Özel Dosya" },
+          { "label": "Erişim", "value": "Doğrudan Davetle" },
+          { "label": "Ofis", "value": "Küresel Uzak Ofis" }
+        ]
+      },
+      "es": {
+        "pageTitle": "Sistemas Privados de Hospitalidad | ARCHEX",
+        "pageDesc": "División privada de arquitectura y sistemas de hospitalidad por Antonio Bishik™ ARCHEX, disponible solo por invitación.",
+        "eyebrow": "ARCHEX · División Privada",
+        "status": "Solo por Invitación",
+        "title": "Sistemas Privados de Hospitalidad",
+        "subtitle": "Inteligencia arquitectónica silenciosa para mesas distinguidas y entornos privados de hospitalidad.",
+        "body": "Actualmente reservado para sesiones privadas con clientes seleccionados y grupos de hospitalidad. La documentación completa se comparte únicamente bajo consulta directa.",
+        "cta": "Solicitar Reunión Privada",
+        "returnHome": "Volver a la Monografía",
+        "plateLabel": "ESTUDIO RESERVADO · 00 / CONFIDENCIAL",
+        "meta": [
+          { "label": "Clasificación", "value": "Dossier Privado" },
+          { "label": "Disponibilidad", "value": "Por Invitación Directa" },
+          { "label": "Oficina", "value": "Despacho Global Remoto" }
+        ]
+      }
+    },
+    "full": {
+      "en": {
+        "pageTitle": "Chef Intelligence | Antonio Bishik™ ARCHEX",
+        "pageDesc": "Luxury architectural hospitality design and bespoke ambient dining intelligence by Antonio Bishik™ ARCHEX.",
+        "eyebrow": "ARCHEX · Hospitality Division",
+        "title": "Chef Intelligence",
+        "subtitle": "Architectural serenity, atmospheric lighting, and precision spatial systems composed for extraordinary dining rooms.",
+        "cta": "Commission a Private Study",
+        "pillars": [
+          {
+            "index": "01",
+            "title": "Dining Room Architecture",
+            "desc": "Monolithic stone acoustics, calibrated table sightlines, and material durability engineered for evening longevity."
+          },
+          {
+            "index": "02",
+            "title": "Theatrical 2700K Lighting",
+            "desc": "Pin-spot luminance sculpting tables and ceramics while maintaining quiet obsidian shadow across circulation planes."
+          },
+          {
+            "index": "03",
+            "title": "Bespoke Digital Presence",
+            "desc": "Minimalist reservation ecosystems and editorial web monographs tailored to flagship culinary destinations."
+          }
+        ]
+      },
+      "ar": {
+        "pageTitle": "Chef Intelligence | Antonio Bishik™ ARCHEX",
+        "pageDesc": "تصميم ضيافة معماري فاخر وأنظمة أجواء راقية من Antonio Bishik™ ARCHEX.",
+        "eyebrow": "ARCHEX · قسم الضيافة",
+        "title": "Chef Intelligence",
+        "subtitle": "هدوء معماري وإضاءة درامية وأنظمة مكانية دقيقة صممت لقاعات الطعام الاستثنائية.",
+        "cta": "اطلب دراسة خاصة",
+        "pillars": [
+          {
+            "index": "01",
+            "title": "عمارة قاعات الطعام",
+            "desc": "صوتيات حجرية متقنة وخطوط رؤية مدروسة ومتانة مواد مهيأة للخدمة الراقية."
+          },
+          {
+            "index": "02",
+            "title": "إضاءة 2700K المسرحية",
+            "desc": "حزم ضوئية دقيقة تبرز الطاولات والخزف مع الحفاظ على ظلال أوبسيديان هادئة."
+          },
+          {
+            "index": "03",
+            "title": "حضور رقمي مخصص",
+            "desc": "منصات حجز ومونوغرافات رقمية هادئة تليق بوجهات الطهي العالمية."
+          }
+        ]
+      },
+      "tr": {
+        "pageTitle": "Chef Intelligence | Antonio Bishik™ ARCHEX",
+        "pageDesc": "Antonio Bishik™ ARCHEX tarafından tasarlanan lüks ağırlama mimarisi ve mekânsal sistemler.",
+        "eyebrow": "ARCHEX · Ağırlama Bölümü",
+        "title": "Chef Intelligence",
+        "subtitle": "Olağanüstü yemek salonları için kurgulanan mimari dinginlik, ışık koreografisi ve hassas mekânsal sistemler.",
+        "cta": "Özel Etüt Talep Et",
+        "pillars": [
+          {
+            "index": "01",
+            "title": "Yemek Salonu Mimarisi",
+            "desc": "Taş akustik yüzeyler, hesaplanmış masa görüş aksları ve uzun ömürlü malzeme seçimi."
+          },
+          {
+            "index": "02",
+            "title": "2700K Sahne Aydınlatması",
+            "desc": "Obsidiyen gölge dengesi içinde masaları ve seramik dokuları öne çıkaran noktasal ışık."
+          },
+          {
+            "index": "03",
+            "title": "Özel Dijital Platform",
+            "desc": "Seçkin gastronomi mekânlarına özel yalın rezervasyon ve editoryal web deneyimleri."
+          }
+        ]
+      },
+      "es": {
+        "pageTitle": "Chef Intelligence | Antonio Bishik™ ARCHEX",
+        "pageDesc": "Arquitectura de hospitalidad de lujo y sistemas espaciales de Antonio Bishik™ ARCHEX.",
+        "eyebrow": "ARCHEX · División de Hospitalidad",
+        "title": "Chef Intelligence",
+        "subtitle": "Serenidad arquitectónica, iluminación escénica y sistemas espaciales de precisión para comedores extraordinarios.",
+        "cta": "Solicitar Estudio Privado",
+        "pillars": [
+          {
+            "index": "01",
+            "title": "Arquitectura del Comedor",
+            "desc": "Acústica mineral monolítica, líneas de visión calibradas y materiales duraderos."
+          },
+          {
+            "index": "02",
+            "title": "Iluminación Escénica 2700K",
+            "desc": "Haces puntuales que esculpen la mesa manteniendo penumbra obsidiana en la sala."
+          },
+          {
+            "index": "03",
+            "title": "Presencia Digital a Medida",
+            "desc": "Monografías web y sistemas de reserva minimalistas para destinos culinarios."
+          }
+        ]
+      }
+    }
+  },
+  "i18n": {
+    "en": {
+      "nav_home": "Monograph",
+      "nav_about": "Practice",
+      "nav_architecture": "Architecture",
+      "nav_rendering": "Visualization",
+      "nav_web": "Web Engineering",
+      "nav_chef": "Chef Intelligence",
+      "nav_contact": "Briefing",
+      "skip_link": "Skip to main content",
+      "hero_eyebrow": "Architecture · Visualization · Digital Engineering",
+      "hero_title_1": "Building The Future",
+      "hero_title_2": "Brick by Byte",
+      "hero_desc": "A multidisciplinary practice uniting monolithic architectural design, museum-grade 3D visualization, smart spatial systems, and high-precision web engineering.",
+      "hero_cta_primary": "Examine Works",
+      "hero_cta_secondary": "Private Briefing",
+      "hero_reach": "North America · Europe · GCC · Asia-Pacific",
+      "hud_lights": "Interior Lights",
+      "hud_wireframe": "Wireframe Mode",
+      "hud_intensity": "Luminance",
+      "hud_mode_solid": "SOLID · RENDER",
+      "hud_mode_wire": "CAD · WIREFRAME",
+      "hud_standby": "0 LX · STANDBY",
+      "hud_hint": "Drag to orbit instrument",
+      "mono_eyebrow": "Monograph Essay · Plate 02 & 03",
+      "mono_title": "Structural Permanence Meets Digital Precision",
+      "mono_lead": "Every commission begins as a disciplined drawing—measured in millimeters, tested in light, and translated seamlessly from stone and timber into responsive global infrastructure.",
+      "mono_body": "Antonio Bishik™ ARCHEX operates as a focused global remote studio. By uniting architects, visualization specialists, and systems engineers under one datum, physical elegance and digital performance never diverge.",
+      "mono_stats": [
+        { "value": "04", "label": "Core Languages" },
+        { "value": "21", "label": "Global Markets" },
+        { "value": "60", "label": "FPS Discipline" },
+        { "value": "2700K", "label": "Standard Warmth" }
+      ],
+      "mono_caption_1": "FIG. 02 — Exploded Tectonic Axonometric · Timber & Limestone",
+      "mono_caption_2": "FIG. 03 — Ecological Masterplan & Riverfront Elevation Study",
+      "services_eyebrow": "Disciplines · 01 — 08",
+      "services_title": "Architectural & Digital Practice",
+      "services_hint": "Select any discipline to open its dossier or dedicated page.",
+      "portfolio_eyebrow": "Selected Exhibition · 2026",
+      "portfolio_title": "Monograph Archive",
+      "portfolio_hint": "Select any plate to inspect full technical documentation.",
+      "portfolio_open": "Inspect Dossier",
+      "process_eyebrow": "Methodology · 01 / 04",
+      "process_title": "Sequence of Execution",
+      "dossier_typology": "Typology",
+      "dossier_scale": "Scale",
+      "dossier_location": "Location",
+      "dossier_scope": "Scope",
+      "dossier_deliverables": "Deliverables",
+      "dossier_challenge": "Brief & Challenge",
+      "dossier_solution": "Architectural Resolution",
+      "dossier_prev": "Previous Plate",
+      "dossier_next": "Next Plate",
+      "dossier_close": "Close Dossier",
+      "modal_cta": "Inquire via WhatsApp",
+      "modal_contact": "Open Briefing Form",
+      "footer_statement": "Quiet architectural authority and precision digital engineering for discerning principals worldwide.",
+      "footer_nav_title": "Index",
+      "footer_contact_title": "Direct Desk",
+      "footer_regions": "New York · London · Zurich · Dubai · Riyadh · Istanbul · Tokyo · Sydney",
+      "footer_rights": "All rights reserved.",
+      "about_title": "Practice & Philosophy",
+      "about_desc": "Antonio Bishik™ ARCHEX is a multidisciplinary architectural and engineering studio working across physical residences, commercial galleries, and high-precision digital ecosystems.",
+      "about_seo_title": "Practice & Philosophy | Antonio Bishik™ ARCHEX",
+      "about_seo_desc": "Meet Antonio Bishik™ ARCHEX — a global multidisciplinary studio bridging architecture, 3D visualization, smart spatial systems, and web engineering.",
+      "arch_seo_title": "Architectural Design | Antonio Bishik™ ARCHEX",
+      "arch_seo_desc": "Monolithic residential and commercial architectural design from feasibility study and BIM dossiers to execution elevations worldwide.",
+      "render_seo_title": "3D Visualization | Antonio Bishik™ ARCHEX",
+      "render_seo_desc": "Museum-grade 3D architectural rendering, twilight lighting studies, and interactive Blueprint-to-Reality comparison instruments.",
+      "web_seo_title": "Web Engineering | Antonio Bishik™ ARCHEX",
+      "web_seo_desc": "Bespoke static digital flagships, multilingual RTL web architecture, and 60fps interactive engineering with zero third-party bloat.",
+      "contact_seo_title": "Private Briefing | Antonio Bishik™ ARCHEX",
+      "contact_seo_desc": "Initiate a private architectural, visualization, smart home, or web engineering consultation with Antonio Bishik™ ARCHEX.",
+      "home_seo_title": "Antonio Bishik™ ARCHEX | Architecture & Engineering",
+      "home_seo_desc": "Architectural design, museum-grade 3D visualization, smart spatial systems, and precision web engineering across global markets.",
+      "contact_eyebrow": "Private Desk · Direct Inquiry",
+      "contact_title": "Initiate a Project Briefing",
+      "contact_desc": "Share your site parameters, timeline, or digital mandate. Every inquiry is reviewed directly by senior principals within one business day.",
+      "form_name": "Full Name",
+      "form_email": "Direct Email",
+      "form_discipline": "Primary Discipline",
+      "form_message": "Project Scope & Location",
+      "form_submit": "Transmit Briefing",
+      "form_sending": "Transmitting dossier...",
+      "form_success": "Briefing received. Our desk will respond directly.",
+      "form_error": "Transmission failed. Please contact archex@antoniobishik.com directly.",
+      "faq_title": "Advisory Notes",
+      "wa_label": "Message ARCHEX on WhatsApp"
+    },
+    "ar": {
+      "nav_home": "المونوغراف",
+      "nav_about": "الاستوديو",
+      "nav_architecture": "العمارة",
+      "nav_rendering": "التصوير 3D",
+      "nav_web": "هندسة الويب",
+      "nav_chef": "Chef Intelligence",
+      "nav_contact": "إيجاز مشروع",
+      "skip_link": "الانتقال إلى المحتوى الرئيسي",
+      "hero_eyebrow": "العمارة · التصوير الواقعي · الهندسة الرقمية",
+      "hero_title_1": "نبني المستقبل",
+      "hero_title_2": "لبنةً ورمزاً",
+      "hero_desc": "ممارسة متعددة التخصصات توحد العمارة المونوليثية والتصوير ثلاثي الأبعاد والأنظمة المكانية الذكية وهندسة الويب فائقة الدقة.",
+      "hero_cta_primary": "استعراض الأعمال",
+      "hero_cta_secondary": "إيجاز خاص",
+      "hero_reach": "أمريكا الشمالية · أوروبا · الخليج · آسيا والمحيط الهادئ",
+      "hud_lights": "الإضاءة الداخلية",
+      "hud_wireframe": "وضع المخطط",
+      "hud_intensity": "شدة الإضاءة",
+      "hud_mode_solid": "SOLID · RENDER",
+      "hud_mode_wire": "CAD · WIREFRAME",
+      "hud_standby": "0 LX · STANDBY",
+      "hud_hint": "اسحب لتدوير النموذج",
+      "mono_eyebrow": "مقال المونوغراف · اللوحتان 02 و 03",
+      "mono_title": "الديمومة الإنشائية تلتقي الدقة الرقمية",
+      "mono_lead": "يبدأ كل تكليف برسم هندسي منضبط، يُقاس بالمليمتر ويُختبر بالضوء ويُترجم بسلاسة من الحجر والخشب إلى بنية رقمية عالمية.",
+      "mono_body": "يعمل Antonio Bishik™ ARCHEX كاستوديو عالمي عن بُعد يجمع المعماريين وخبراء التصوير ومهندسي الأنظمة تحت محور واحد لضمان تطابق الفخامة المادية مع الأداء الرقمي.",
+      "mono_stats": [
+        { "value": "04", "label": "لغات رئيسية" },
+        { "value": "21", "label": "سوقاً عالمياً" },
+        { "value": "60", "label": "إطاراً بالثانية" },
+        { "value": "2700K", "label": "دفء الإضاءة" }
+      ],
+      "mono_caption_1": "شكل 02 — مخطط أكسونومتري مفكك · خشب وحجر جيري",
+      "mono_caption_2": "شكل 03 — مخطط عام بيئي ودراسة واجهة نهرية",
+      "services_eyebrow": "التخصصات · 01 — 08",
+      "services_title": "الممارسة المعمارية والرقمية",
+      "services_hint": "اختر أي تخصص لفتح الملف التقني أو الصفحة المخصصة.",
+      "portfolio_eyebrow": "معرض مختار · 2026",
+      "portfolio_title": "أرشيف المونوغراف",
+      "portfolio_hint": "اختر أي لوحة للاطلاع على التوثيق التقني الكامل.",
+      "portfolio_open": "عرض الملف",
+      "process_eyebrow": "المنهجية · 01 / 04",
+      "process_title": "تسلسل التنفيذ",
+      "dossier_typology": "النوع",
+      "dossier_scale": "المقياس",
+      "dossier_location": "الموقع",
+      "dossier_scope": "النطاق",
+      "dossier_deliverables": "المخرجات",
+      "dossier_challenge": "التحدي والموجز",
+      "dossier_solution": "الحل المعماري",
+      "dossier_prev": "اللوحة السابقة",
+      "dossier_next": "اللوحة التالية",
+      "dossier_close": "إغلاق الملف",
+      "modal_cta": "التواصل عبر واتساب",
+      "modal_contact": "فتح نموذج الإيجاز",
+      "footer_statement": "سلطة معمارية هادئة وهندسة رقمية دقيقة للعملاء والمؤسسات حول العالم.",
+      "footer_nav_title": "الفهرس",
+      "footer_contact_title": "التواصل المباشر",
+      "footer_regions": "نيويورك · لندن · زيورخ · دبي · الرياض · إسطنبول · طوكيو · سيدني",
+      "footer_rights": "جميع الحقوق محفوظة.",
+      "about_title": "الاستوديو والفلسفة",
+      "about_desc": "Antonio Bishik™ ARCHEX استوديو معماري وهندسي متعدد التخصصات يعمل على المساكن الخاصة والمعارض التجارية والمنظومات الرقمية الدقيقة.",
+      "about_seo_title": "الاستوديو والفلسفة | Antonio Bishik™ ARCHEX",
+      "about_seo_desc": "تعرف على Antonio Bishik™ ARCHEX — استوديو عالمي يجمع العمارة والتصوير ثلاثي الأبعاد والأنظمة الذكية وهندسة الويب.",
+      "arch_seo_title": "التصميم المعماري | Antonio Bishik™ ARCHEX",
+      "arch_seo_desc": "تصميم معماري سكني وتجاري مونوليثي من دراسات الجدوى وملفات BIM حتى الواجهات التنفيذية.",
+      "render_seo_title": "التصوير ثلاثي الأبعاد | Antonio Bishik™ ARCHEX",
+      "render_seo_desc": "رندرات معمارية بمستوى المعارض ودراسات إضاءة الغسق وأداة مقارنة المخطط بالواقع.",
+      "web_seo_title": "هندسة الويب | Antonio Bishik™ ARCHEX",
+      "web_seo_desc": "منصات رقمية ثابتة فائقة السرعة بدعم كامل للعربية RTL وأداء 60fps دون إضافات خارجية ثقيلة.",
+      "contact_seo_title": "إيجاز خاص | Antonio Bishik™ ARCHEX",
+      "contact_seo_desc": "ابدأ استشارة معمارية أو تصوير ثلاثي الأبعاد أو منزل ذكي أو هندسة ويب مع Antonio Bishik™ ARCHEX.",
+      "home_seo_title": "Antonio Bishik™ ARCHEX | العمارة والهندسة الرقمية",
+      "home_seo_desc": "التصميم المعماري والتصوير ثلاثي الأبعاد والأنظمة المكانية الذكية وهندسة الويب للعملاء حول العالم.",
+      "contact_eyebrow": "المكتب الخاص · استفسار مباشر",
+      "contact_title": "ابدأ إيجاز مشروعك",
+      "contact_desc": "شاركنا معطيات الموقع أو الجدول الزمني أو المتطلبات الرقمية. تتم مراجعة كل طلب مباشرة من الفريق القيادي خلال يوم عمل.",
+      "form_name": "الاسم الكامل",
+      "form_email": "البريد الإلكتروني المباشر",
+      "form_discipline": "التخصص الرئيسي",
+      "form_message": "نطاق المشروع والموقع",
+      "form_submit": "إرسال الإيجاز",
+      "form_sending": "جارٍ إرسال الملف...",
+      "form_success": "تم استلام الإيجاز بنجاح. سيتواصل معك مكتبنا مباشرة.",
+      "form_error": "تعذر الإرسال. يرجى التواصل عبر archex@antoniobishik.com.",
+      "faq_title": "ملاحظات استشارية",
+      "wa_label": "راسل ARCHEX عبر واتساب"
+    },
+    "tr": {
+      "nav_home": "Monografi",
+      "nav_about": "Stüdyo",
+      "nav_architecture": "Mimari",
+      "nav_rendering": "Görselleştirme",
+      "nav_web": "Web Mühendisliği",
+      "nav_chef": "Chef Intelligence",
+      "nav_contact": "Görüşme",
+      "skip_link": "Ana içeriğe geç",
+      "hero_eyebrow": "Mimari · Görselleştirme · Dijital Mühendislik",
+      "hero_title_1": "Geleceği İnşa Ediyoruz",
+      "hero_title_2": "Taştan Koda",
+      "hero_desc": "Monolitik mimari tasarımı, müze düzeyinde 3D görselleştirmeyi, akıllı mekân sistemlerini ve yüksek hassasiyetli web mühendisliğini birleştiren disiplinlerarası pratik.",
+      "hero_cta_primary": "Eserleri İncele",
+      "hero_cta_secondary": "Özel Görüşme",
+      "hero_reach": "Kuzey Amerika · Avrupa · Körfez · Asya-Pasifik",
+      "hud_lights": "İç Aydınlatma",
+      "hud_wireframe": "Tel Çerçeve",
+      "hud_intensity": "Işık Şiddeti",
+      "hud_mode_solid": "SOLID · RENDER",
+      "hud_mode_wire": "CAD · WIREFRAME",
+      "hud_standby": "0 LX · STANDBY",
+      "hud_hint": "Modeli döndürmek için sürükleyin",
+      "mono_eyebrow": "Monografi Makalesi · Pafta 02 & 03",
+      "mono_title": "Yapısal Kalıcılık Dijital Hassasiyetle Buluşuyor",
+      "mono_lead": "Her proje disiplinli bir çizim olarak başlar; milimetrelerle ölçülür, ışıkta test edilir ve taştan ahşaba küresel dijital altyapıya aktarılır.",
+      "mono_body": "Antonio Bishik™ ARCHEX, mimarları, görselleştirme uzmanlarını ve sistem mühendislerini tek eksende buluşturan küresel bir uzak ofis olarak çalışır.",
+      "mono_stats": [
+        { "value": "04", "label": "Ana Dil" },
+        { "value": "21", "label": "Küresel Pazar" },
+        { "value": "60", "label": "FPS Disiplini" },
+        { "value": "2700K", "label": "Işık Sıcaklığı" }
+      ],
+      "mono_caption_1": "ŞEK. 02 — Patlatılmış Tektonik Aksonometrik · Ahşap ve Kireçtaşı",
+      "mono_caption_2": "ŞEK. 03 — Ekolojik Ana Plan ve Kıyı Silüeti Etüdü",
+      "services_eyebrow": "Disiplinler · 01 — 08",
+      "services_title": "Mimari ve Dijital Uygulama",
+      "services_hint": "Dosyasını veya özel sayfasını açmak için bir disiplin seçin.",
+      "portfolio_eyebrow": "Seçili Sergi · 2026",
+      "portfolio_title": "Monografi Arşivi",
+      "portfolio_hint": "Teknik dokümantasyonu incelemek için herhangi bir paftaya tıklayın.",
+      "portfolio_open": "Dosyayı İncele",
+      "process_eyebrow": "Metodoloji · 01 / 04",
+      "process_title": "Uygulama Sıralaması",
+      "dossier_typology": "Tipoloji",
+      "dossier_scale": "Ölçek",
+      "dossier_location": "Konum",
+      "dossier_scope": "Kapsam",
+      "dossier_deliverables": "Teslimler",
+      "dossier_challenge": "Brif ve Zorluk",
+      "dossier_solution": "Mimari Çözüm",
+      "dossier_prev": "Önceki Pafta",
+      "dossier_next": "Sonraki Pafta",
+      "dossier_close": "Dosyayı Kapat",
+      "modal_cta": "WhatsApp ile İletişim",
+      "modal_contact": "Görüşme Formunu Aç",
+      "footer_statement": "Dünya çapındaki seçkin işverenler için dingin mimari otorite ve hassas dijital mühendislik.",
+      "footer_nav_title": "Dizin",
+      "footer_contact_title": "Doğrudan Hat",
+      "footer_regions": "New York · Londra · Zürih · Dubai · Riyad · İstanbul · Tokyo · Sidney",
+      "footer_rights": "Tüm hakları saklıdır.",
+      "about_title": "Stüdyo ve Felsefe",
+      "about_desc": "Antonio Bishik™ ARCHEX, özel konutlar, ticari galeriler ve hassas dijital ekosistemler geliştiren disiplinlerarası bir mimari ve mühendislik stüdyosudur.",
+      "about_seo_title": "Stüdyo ve Felsefe | Antonio Bishik™ ARCHEX",
+      "about_seo_desc": "Mimari, 3D görselleştirme, akıllı mekân sistemleri ve web mühendisliğini birleştiren Antonio Bishik™ ARCHEX ile tanışın.",
+      "arch_seo_title": "Mimari Tasarım | Antonio Bishik™ ARCHEX",
+      "arch_seo_desc": "Fizibiliteden BIM dosyalarına ve uygulama cephelerine kadar monolitik konut ve ticari mimari tasarım.",
+      "render_seo_title": "3D Görselleştirme | Antonio Bishik™ ARCHEX",
+      "render_seo_desc": "Müze düzeyinde 3D mimari render, alacakaranlık ışık etütleri ve interaktif çizimden gerçeğe karşılaştırma aracı.",
+      "web_seo_title": "Web Mühendisliği | Antonio Bishik™ ARCHEX",
+      "web_seo_desc": "Sıfır gereksiz eklenti, çok dilli RTL mimarisi ve 60fps akıcılıkla tasarlanmış özel statik dijital platformlar.",
+      "contact_seo_title": "Özel Görüşme | Antonio Bishik™ ARCHEX",
+      "contact_seo_desc": "Antonio Bishik™ ARCHEX ile mimari tasarım, 3D görselleştirme, akıllı ev veya web mühendisliği görüşmesi başlatın.",
+      "home_seo_title": "Antonio Bishik™ ARCHEX | Mimari ve Mühendislik",
+      "home_seo_desc": "Küresel pazarlar için mimari tasarım, müze düzeyinde 3D görselleştirme, akıllı mekân sistemleri ve web mühendisliği.",
+      "contact_eyebrow": "Özel Masa · Doğrudan İletişim",
+      "contact_title": "Proje Görüşmesi Başlatın",
+      "contact_desc": "Arazi bilgilerinizi, takviminizi veya dijital hedefinizi paylaşın. Her talep bir iş günü içinde kıdemli ekip tarafından doğrudan incelenir.",
+      "form_name": "Ad Soyad",
+      "form_email": "Doğrudan E-posta",
+      "form_discipline": "Ana Disiplin",
+      "form_message": "Proje Kapsamı ve Konum",
+      "form_submit": "Brifingi Gönder",
+      "form_sending": "Dosya iletiliyor...",
+      "form_success": "Brifinginiz alındı. Ekibimiz doğrudan dönüş yapacaktır.",
+      "form_error": "Gönderim başarısız. Lütfen archex@antoniobishik.com adresine yazın.",
+      "faq_title": "Danışmanlık Notları",
+      "wa_label": "WhatsApp üzerinden ARCHEX ile iletişime geç"
+    },
+    "es": {
+      "nav_home": "Monografía",
+      "nav_about": "Estudio",
+      "nav_architecture": "Arquitectura",
+      "nav_rendering": "Visualización",
+      "nav_web": "Ingeniería Web",
+      "nav_chef": "Chef Intelligence",
+      "nav_contact": "Contacto",
+      "skip_link": "Ir al contenido principal",
+      "hero_eyebrow": "Arquitectura · Visualización · Ingeniería Digital",
+      "hero_title_1": "Construyendo el Futuro",
+      "hero_title_2": "De la Piedra al Código",
+      "hero_desc": "Una práctica multidisciplinaria que une arquitectura monolítica, visualización 3D de exposición, sistemas espaciales inteligentes e ingeniería web de precisión.",
+      "hero_cta_primary": "Explorar Obras",
+      "hero_cta_secondary": "Reunión Privada",
+      "hero_reach": "Norteamérica · Europa · Golfo · Asia-Pacífico",
+      "hud_lights": "Iluminación Interior",
+      "hud_wireframe": "Modo Wireframe",
+      "hud_intensity": "Luminancia",
+      "hud_mode_solid": "SOLID · RENDER",
+      "hud_mode_wire": "CAD · WIREFRAME",
+      "hud_standby": "0 LX · STANDBY",
+      "hud_hint": "Arrastre para rotar",
+      "mono_eyebrow": "Ensayo Monográfico · Láminas 02 y 03",
+      "mono_title": "Permanencia Estructural y Precisión Digital",
+      "mono_lead": "Todo encargo nace como un dibujo disciplinado: medido en milímetros, probado bajo la luz y trasladado sin fisuras de la piedra a la infraestructura digital global.",
+      "mono_body": "Antonio Bishik™ ARCHEX opera como un estudio remoto global que integra arquitectos, especialistas en visualización e ingenieros bajo un mismo datum.",
+      "mono_stats": [
+        { "value": "04", "label": "Idiomas" },
+        { "value": "21", "label": "Mercados" },
+        { "value": "60", "label": "FPS Disciplina" },
+        { "value": "2700K", "label": "Calidez Estándar" }
+      ],
+      "mono_caption_1": "FIG. 02 — Axonometría Tectónica Explotada · Madera y Caliza",
+      "mono_caption_2": "FIG. 03 — Plan Maestro Ecológico y Alzado Fluvial",
+      "services_eyebrow": "Disciplinas · 01 — 08",
+      "services_title": "Práctica Arquitectónica y Digital",
+      "services_hint": "Seleccione cualquier disciplina para abrir su dossier o página dedicada.",
+      "portfolio_eyebrow": "Exposición Selecta · 2026",
+      "portfolio_title": "Archivo Monográfico",
+      "portfolio_hint": "Seleccione cualquier lámina para inspeccionar su documentación técnica.",
+      "portfolio_open": "Ver Dossier",
+      "process_eyebrow": "Metodología · 01 / 04",
+      "process_title": "Secuencia de Ejecución",
+      "dossier_typology": "Tipología",
+      "dossier_scale": "Escala",
+      "dossier_location": "Ubicación",
+      "dossier_scope": "Alcance",
+      "dossier_deliverables": "Entregables",
+      "dossier_challenge": "Encargo y Desafío",
+      "dossier_solution": "Resolución Arquitectónica",
+      "dossier_prev": "Lámina Anterior",
+      "dossier_next": "Siguiente Lámina",
+      "dossier_close": "Cerrar Dossier",
+      "modal_cta": "Consultar por WhatsApp",
+      "modal_contact": "Abrir Formulario",
+      "footer_statement": "Autoridad arquitectónica serena e ingeniería digital de precisión para clientes exigentes en todo el mundo.",
+      "footer_nav_title": "Índice",
+      "footer_contact_title": "Contacto Directo",
+      "footer_regions": "Nueva York · Londres · Zúrich · Dubái · Riad · Estambul · Tokio · Sídney",
+      "footer_rights": "Todos los derechos reservados.",
+      "about_title": "Estudio y Filosofía",
+      "about_desc": "Antonio Bishik™ ARCHEX es un estudio multidisciplinario de arquitectura e ingeniería dedicado a residencias, galerías comerciales y ecosistemas digitales.",
+      "about_seo_title": "Estudio y Filosofía | Antonio Bishik™ ARCHEX",
+      "about_seo_desc": "Conozca Antonio Bishik™ ARCHEX: un estudio global que une arquitectura, visualización 3D, sistemas inteligentes e ingeniería web.",
+      "arch_seo_title": "Diseño Arquitectónico | Antonio Bishik™ ARCHEX",
+      "arch_seo_desc": "Diseño arquitectónico residencial y comercial monolítico desde viabilidad y BIM hasta alzados ejecutivos.",
+      "render_seo_title": "Visualización 3D | Antonio Bishik™ ARCHEX",
+      "render_seo_desc": "Renders arquitectónicos de galería, estudios de iluminación crepuscular y comparativa interactiva Blueprint-to-Reality.",
+      "web_seo_title": "Ingeniería Web | Antonio Bishik™ ARCHEX",
+      "web_seo_desc": "Plataformas digitales estáticas a medida, arquitectura RTL multilingüe y rendimiento 60fps sin sobrecarga de terceros.",
+      "contact_seo_title": "Reunión Privada | Antonio Bishik™ ARCHEX",
+      "contact_seo_desc": "Inicie una consulta privada de arquitectura, visualización 3D, hogar inteligente o ingeniería web con Antonio Bishik™ ARCHEX.",
+      "home_seo_title": "Antonio Bishik™ ARCHEX | Arquitectura e Ingeniería",
+      "home_seo_desc": "Diseño arquitectónico, visualización 3D de exposición, sistemas espaciales inteligentes e ingeniería web global.",
+      "contact_eyebrow": "Despacho Privado · Consulta Directa",
+      "contact_title": "Iniciar Reunión de Proyecto",
+      "contact_desc": "Comparta los parámetros del terreno, cronograma u objetivo digital. Cada consulta es revisada directamente en un día hábil.",
+      "form_name": "Nombre Completo",
+      "form_email": "Correo Electrónico Directo",
+      "form_discipline": "Disciplina Principal",
+      "form_message": "Alcance del Proyecto y Ubicación",
+      "form_submit": "Transmitir Briefing",
+      "form_sending": "Transmitiendo dossier...",
+      "form_success": "Briefing recibido. Nuestro despacho responderá directamente.",
+      "form_error": "Error de transmisión. Escriba directamente a archex@antoniobishik.com.",
+      "faq_title": "Notas de Asesoría",
+      "wa_label": "Escribir a ARCHEX por WhatsApp"
+    }
+  }
+}

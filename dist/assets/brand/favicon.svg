@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ARCHEX">
+  <rect width="64" height="64" fill="#060606"/>
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#C8A96E" stroke-width="1" stroke-opacity="0.45"/>
+  <path d="M18 46L32 16L46 46" fill="none" stroke="#C8A96E" stroke-width="1.8" stroke-linecap="square"/>
+  <line x1="23" y1="36" x2="41" y2="36" stroke="#C8A96E" stroke-width="1.2"/>
+  <line x1="12" y1="46" x2="52" y2="46" stroke="#F3F1EC" stroke-width="0.9" stroke-opacity="0.5"/>
+</svg>
